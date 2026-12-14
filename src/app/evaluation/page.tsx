@@ -280,8 +280,13 @@ export default function StandaloneEvaluationPage() {
         return;
       }
 
-      // Strictly verify password against stored cryptographic hash (PBKDF2 or legacy SHA-256)
-      const { valid, needsUpgrade } = await verifyPasswordHash(passwordInput, userData.passwordHash);
+      // Strictly verify password against stored cryptographic hash (PBKDF2 or legacy SHA-256), tolerating accidental paste spaces
+      let matchedPassword = passwordInput;
+      let { valid, needsUpgrade } = await verifyPasswordHash(matchedPassword, userData.passwordHash);
+      if (!valid && passwordInput.trim() && passwordInput.trim() !== passwordInput) {
+        matchedPassword = passwordInput.trim();
+        ({ valid, needsUpgrade } = await verifyPasswordHash(matchedPassword, userData.passwordHash));
+      }
       if (!valid) {
         const rl = recordFailedLogin(cleanEmail);
         setAuthError(
@@ -298,7 +303,7 @@ export default function StandaloneEvaluationPage() {
       let activeHash = userData.passwordHash;
       if (needsUpgrade) {
         try {
-          activeHash = await hashPasswordPBKDF2(passwordInput);
+          activeHash = await hashPasswordPBKDF2(matchedPassword);
           await setDoc(doc(db, "users", docId), {
             passwordHash: activeHash,
             updatedAt: new Date().toISOString()
