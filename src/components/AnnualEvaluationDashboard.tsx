@@ -3017,6 +3017,13 @@ export default function AnnualEvaluationDashboard({
                               const isSelected = m.agent_name === selectedEmployeeName;
                               const teamStr = m.team || "Contact Center";
 
+                              const isSelf = Boolean(currentUserMemberId && m.id === currentUserMemberId);
+                              const localizedLabel = getLocalizedMemberName(m, isAr) || m.agent_name || "E";
+                              const localizedDept = getLocalizedDeptName(m.department || teamStr.replace(' Team', ''), isAr);
+                              const localizedMgr = m.direct_manager
+                                ? (isAr ? (m.direct_manager_ar || m.direct_manager) : (m.direct_manager_en || m.direct_manager))
+                                : "";
+
                               return (
                                 <button
                                   key={m.id || m.agent_name}
@@ -3026,54 +3033,50 @@ export default function AnnualEvaluationDashboard({
                                     setEmployeeDropdownOpen(false);
                                     setEmployeeSearchTerm("");
                                   }}
-                                  className={`w-full flex items-center justify-between p-2.5 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                                  className={`w-full flex items-center justify-between gap-2.5 p-2.5 rounded-xl text-start text-xs transition-all cursor-pointer ${
                                     isSelected
                                       ? 'bg-emerald-50 dark:bg-emerald-950/60 text-[#1C6B53] dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-800'
                                       : 'hover:bg-gray-50 dark:hover:bg-gray-800/70 text-gray-700 dark:text-gray-200 font-medium'
                                   }`}
                                 >
-                                  <div className="flex items-center gap-2.5 truncate">
-                                    {(() => {
-                                      const isSelf = isMemberCurrentUser(m);
-                                      const localizedLabel = getLocalizedMemberName(m, isAr) || m.agent_name || "E";
-                                      return (
-                                        <>
-                                          <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 ${
-                                            isSelected
-                                              ? 'bg-[#1C6B53] text-white shadow-2xs'
-                                              : isSelf
-                                              ? 'bg-amber-500 text-white shadow-2xs'
-                                              : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
-                                          }`}>
-                                            {localizedLabel.charAt(0).toUpperCase()}
-                                          </div>
-                                          <div className="truncate">
-                                            <div className="font-bold truncate text-gray-900 dark:text-gray-100 flex items-center gap-1.5">
-                                              <span>{localizedLabel}</span>
-                                              {isSelf && (
-                                                <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 shrink-0">
-                                                  {isAr ? "⭐ حسابي" : "⭐ Myself"}
-                                                </span>
-                                              )}
-                                            </div>
-                                            <div className="text-[10px] text-gray-400 dark:text-gray-500 font-medium truncate flex items-center gap-1">
-                                              <span>{m.custom_position || (m.role_type === "tl" ? (isAr ? "قائد فريق" : "Team Leader") : getLocalizedDeptName(m.department || teamStr.replace(' Team', ''), isAr))}</span>
-                                              {m.direct_manager && !isSelf && (
-                                                <span className="text-gray-400 dark:text-gray-500">• {isAr ? "المدير: " : "Mgr: "}{isAr ? (m.direct_manager_ar || m.direct_manager) : (m.direct_manager_en || m.direct_manager)}</span>
-                                              )}
-                                            </div>
-                                          </div>
-                                        </>
-                                      );
-                                    })()}
+                                  <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 ${
+                                      isSelected
+                                        ? 'bg-[#1C6B53] text-white shadow-2xs'
+                                        : isSelf
+                                        ? 'bg-amber-500 text-white shadow-2xs'
+                                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
+                                    }`}>
+                                      {localizedLabel.charAt(0).toUpperCase()}
+                                    </div>
+                                    <div className="min-w-0 flex-1 space-y-0.5">
+                                      <div className="font-bold text-gray-900 dark:text-gray-100 flex items-center gap-1.5 min-w-0">
+                                        <span className="truncate">{localizedLabel}</span>
+                                        {isSelf && (
+                                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 shrink-0">
+                                            {isAr ? "⭐ حسابي" : "⭐ Myself"}
+                                          </span>
+                                        )}
+                                      </div>
+                                      {m.custom_position && (
+                                        <div
+                                          dir="auto"
+                                          title={m.custom_position}
+                                          className="text-[10.5px] font-semibold text-fuchsia-700 dark:text-fuchsia-300 truncate"
+                                        >
+                                          {m.custom_position}
+                                        </div>
+                                      )}
+                                      <div className="text-[10px] text-gray-400 dark:text-gray-500 font-medium truncate">
+                                        <span>{localizedDept}</span>
+                                        {localizedMgr && !isSelf && (
+                                          <span> • {isAr ? "المدير: " : "Mgr: "}{localizedMgr}</span>
+                                        )}
+                                      </div>
+                                    </div>
                                   </div>
-                                  <div className="flex items-center gap-2 shrink-0">
-                                    {m.custom_position ? (
-                                      <span className="text-[10px] px-2 py-0.5 rounded-md border font-extrabold flex items-center gap-1 bg-fuchsia-50 dark:bg-fuchsia-950/60 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-200 dark:border-fuchsia-800">
-                                        <Sparkles size={10} />
-                                        <span>{m.custom_position}</span>
-                                      </span>
-                                    ) : m.role_type === "manager" ? (
+                                  <div className="flex items-center gap-1.5 shrink-0">
+                                    {m.role_type === "manager" ? (
                                       <span className="text-[10px] px-2 py-0.5 rounded-md border font-extrabold flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
                                         <ShieldCheck size={10} />
                                         <span>{isAr ? "مدير" : "Manager"}</span>
