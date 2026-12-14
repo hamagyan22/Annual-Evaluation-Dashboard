@@ -179,7 +179,12 @@ export const ModernDropdown: React.FC<ModernDropdownProps> = ({
         <>
           {/* Backdrop to catch clicks outside and lock wheel pass-through */}
           <div
+            data-dropdown-portal="true"
             className="fixed inset-0 z-[99998] cursor-default bg-black/5"
+            onMouseDown={(e) => {
+              e.stopPropagation();
+              setIsOpen(false);
+            }}
             onClick={(e) => {
               e.stopPropagation();
               setIsOpen(false);
@@ -192,6 +197,7 @@ export const ModernDropdown: React.FC<ModernDropdownProps> = ({
 
           {/* Portal dropdown floating container */}
           <div
+            data-dropdown-portal="true"
             role="listbox"
             style={{
               position: "fixed",

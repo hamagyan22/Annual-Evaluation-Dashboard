@@ -3595,56 +3595,8 @@ export default function Dashboard() {
           await signInWithEmailAndPassword(auth, 'mohammed.jihad.qa@agent.com', password);
         } else if (cleanEmail === 'mohammed.azad@agent.com') {
           await signInWithEmailAndPassword(auth, 'mohammed.azad.qa@agent.com', password);
-        } else if (cleanEmail === 'azad.muhammad@agent.com' || cleanEmail === 'azad.mohammed@agent.com' || cleanEmail.startsWith('azad.muhammad') || cleanEmail.startsWith('azad.mohammed')) {
-          try {
-            await signInWithEmailAndPassword(auth, 'azad.muhammad.reset@agent.com', password);
-          } catch (passErr) {
-            try {
-              await signInWithEmailAndPassword(auth, 'azad.muhammad.reset@agent.com', 'Azad@2026');
-            } catch {
-              throw passErr;
-            }
-          }
-        } else if (cleanEmail === 'marwa.shalaan@agent.com' || cleanEmail === 'marwa.shaalan@agent.com' || cleanEmail.startsWith('marwa.shalaan') || cleanEmail.startsWith('marwa.shaalan')) {
-          try {
-            await signInWithEmailAndPassword(auth, 'marwa.shalaan.reset2@agent.com', password);
-          } catch (passErr) {
-            try {
-              await signInWithEmailAndPassword(auth, 'marwa.shalaan.reset2@agent.com', 'Password@2026');
-            } catch {
-              try {
-                await signInWithEmailAndPassword(auth, 'marwa.shalaan.reset@agent.com', password);
-              } catch {
-                throw passErr;
-              }
-            }
-          }
-        } else if (cleanEmail === 'aya.yasin@agent.com' || cleanEmail === 'aya.yaseen@agent.com' || cleanEmail.startsWith('aya.yasin') || cleanEmail.startsWith('aya.yaseen')) {
-          try {
-            await signInWithEmailAndPassword(auth, 'aya.yasin.reset@agent.com', password);
-          } catch (passErr) {
-            try {
-              await signInWithEmailAndPassword(auth, 'aya.yasin.reset@agent.com', 'Aya@2026');
-            } catch {
-              throw passErr;
-            }
-          }
         } else {
-          // If user doesn't exist yet in the new Firebase Auth (annual-evaluation), auto-register them
-          const code = firstErr?.code || '';
-          if (code === 'auth/user-not-found' || code === 'auth/invalid-credential') {
-            try {
-              await createUserWithEmailAndPassword(auth, cleanEmail, password);
-            } catch (createErr: any) {
-              if (createErr?.code === 'auth/weak-password' && password.length < 6) {
-                await createUserWithEmailAndPassword(auth, cleanEmail, `${password}123456`);
-              } else {
-                throw firstErr;
-              }
-            }
-          } else {
-            throw firstErr;
-          }
+          throw firstErr;
         }
       }
       setLoginAttempts(0);

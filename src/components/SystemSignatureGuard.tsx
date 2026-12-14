@@ -13,7 +13,6 @@ export default function SystemSignatureGuard() {
     if (typeof window === "undefined" || typeof document === "undefined") return;
 
     const enforceWatermark = () => {
-      // 1. Ensure meta tags exist in <head>
       const ensureMeta = (name: string, content: string) => {
         let meta = document.querySelector(`meta[name="${name}"]`) as HTMLMetaElement | null;
         if (!meta) {
@@ -29,7 +28,6 @@ export default function SystemSignatureGuard() {
       ensureMeta("creator", fullText);
       ensureMeta("copyright", `© ${new Date().getFullYear()} ${author}`);
 
-      // 2. Ensure visible footer signature element exists and is not hidden or tampered with
       const hasInline = !!document.querySelector('[data-role="architect-signature-inline"]');
       let el = document.getElementById(SIGNATURE_DOM_ID);
       if (hasInline) {
@@ -55,7 +53,6 @@ export default function SystemSignatureGuard() {
         `;
       }
 
-      // Prevent CSS hiding tampering & raise positioning nicely
       el.style.setProperty("display", "flex", "important");
       el.style.setProperty("justify-content", "center", "important");
       el.style.setProperty("align-items", "center", "important");
@@ -73,39 +70,32 @@ export default function SystemSignatureGuard() {
 
     enforceWatermark();
 
-    const observer = new MutationObserver(() => {
-      const hasInline = !!document.querySelector('[data-role="architect-signature-inline"]');
-      if (hasInline) {
-        const el = document.getElementById(SIGNATURE_DOM_ID);
-        if (el && el.style.display !== "none") {
-          el.style.setProperty("display", "none", "important");
-        }
-        return;
-      }
+    // Lightweight observation: only direct children of body and the footer element itself
+    const bodyObserver = new MutationObserver(() => {
       const el = document.getElementById(SIGNATURE_DOM_ID);
-      if (
-        !el ||
-        !el.textContent?.includes(author) ||
-        el.style.display === "none" ||
-        el.style.visibility === "hidden" ||
-        el.style.opacity === "0"
-      ) {
-        enforceWatermark();
-      }
+      if (!el) enforceWatermark();
     });
+    bodyObserver.observe(document.body, { childList: true, subtree: false });
 
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      characterData: true,
-    });
-
-    const interval = setInterval(enforceWatermark, 4000);
+    let footerObserver: MutationObserver | null = null;
+    const footerEl = document.getElementById(SIGNATURE_DOM_ID);
+    if (footerEl) {
+      footerObserver = new MutationObserver(() => {
+        if (
+          !footerEl.textContent?.includes(author) ||
+          footerEl.style.display === "none" ||
+          footerEl.style.visibility === "hidden" ||
+          footerEl.style.opacity === "0"
+        ) {
+          enforceWatermark();
+        }
+      });
+      footerObserver.observe(footerEl, { attributes: true, characterData: true, subtree: true });
+    }
 
     return () => {
-      observer.disconnect();
-      clearInterval(interval);
+      bodyObserver.disconnect();
+      footerObserver?.disconnect();
     };
   }, [author, fullText]);
 

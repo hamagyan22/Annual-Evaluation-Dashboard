@@ -79,12 +79,21 @@ export function ManageCriteriaModal({
     name?: string;
   } | null>(null);
 
-  // Filtered criteria with Search + Section + Manager Scoping
+  // Filtered criteria with Search + Section + Manager Scoping (bilingual case-insensitive)
   const filteredCriteria = useMemo(() => {
+    const mgrDeptLower = managerDept.toLowerCase().trim();
+    const matchedDept = departments.find(
+      d => (d.name || "").toLowerCase().trim() === mgrDeptLower || (d.nameAr || "").toLowerCase().trim() === mgrDeptLower
+    );
+    const mgrDeptNames = new Set(
+      [managerDept, matchedDept?.name, matchedDept?.nameAr].filter(Boolean).map(s => String(s).toLowerCase().trim())
+    );
+
     return criteria.filter(c => {
       // If manager: only show criteria for their department or global bank standards
       if (isManagerOnly) {
-        if (c.department && c.department !== "all" && c.department !== managerDept) {
+        const cDeptLower = (c.department || "").toLowerCase().trim();
+        if (cDeptLower && cDeptLower !== "all" && !mgrDeptNames.has(cDeptLower)) {
           return false;
         }
       }
@@ -99,7 +108,7 @@ export function ManageCriteriaModal({
         (c.department || "").toLowerCase().includes(q);
       return matchSection && matchSearch;
     });
-  }, [criteria, activeSectionId, critSearch, isManagerOnly, managerDept]);
+  }, [criteria, activeSectionId, critSearch, isManagerOnly, managerDept, departments]);
 
   if (!isOpen) return null;
 
@@ -454,7 +463,12 @@ export function ManageCriteriaModal({
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
-                    {(!isManagerOnly || item.department === managerDept) ? (
+                    {(!isManagerOnly || (() => {
+                      const cDeptLower = (item.department || "").toLowerCase().trim();
+                      const mDeptLower = managerDept.toLowerCase().trim();
+                      const matched = departments.find(d => (d.name || "").toLowerCase().trim() === mDeptLower || (d.nameAr || "").toLowerCase().trim() === mDeptLower);
+                      return Boolean(cDeptLower && (cDeptLower === mDeptLower || cDeptLower === (matched?.name || "").toLowerCase().trim() || cDeptLower === (matched?.nameAr || "").toLowerCase().trim()));
+                    })()) ? (
                       <>
                         <button
                           type="button"

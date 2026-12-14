@@ -10,7 +10,8 @@ service cloud.firestore {
     function isAdmin() {
       return isAuthenticated() && (
         request.auth.token.email == 'mohammed.dlshad0@gmail.com' ||
-        request.auth.token.email == 'omar.ayad@fib.iq'
+        request.auth.token.email == 'omar.ayad@fib.iq' ||
+        request.auth.token.email == 'omer.ayad@fib.iq'
       );
     }
 
@@ -29,56 +30,103 @@ service cloud.firestore {
              email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
     }
 
-    // Users collection: Secured with schema validation
+    // Users collection: Strict per-doc lookup (no collection listing), immutable role/email, bounded payload
     match /users/{userId} {
-      allow read: if true;
-      allow create, update: if request.resource.data.email is string &&
-                               request.resource.data.email.size() >= 5 &&
-                               (!('photo_url' in request.resource.data) || request.resource.data.photo_url.size() < 300000);
-      allow delete: if false; // Protect user accounts from malicious deletion
+      allow get: if true;
+      allow list: if false;
+      allow create: if userId.matches('^user_[a-z0-9_]+$') &&
+                       isValidEmail(request.resource.data.email) &&
+                       request.resource.data.role in ['agent', 'tl', 'manager', 'chief'] &&
+                       (!('photo_url' in request.resource.data) || (request.resource.data.photo_url is string && request.resource.data.photo_url.size() < 250000)) &&
+                       (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 150)) &&
+                       (!('passwordHash' in request.resource.data) || (request.resource.data.passwordHash is string && request.resource.data.passwordHash.size() >= 64 && request.resource.data.passwordHash.size() <= 200)) &&
+                       request.resource.data.keys().hasOnly([
+                         'email', 'name', 'nameEn', 'nameAr', 'agent_name',
+                         'role', 'department', 'departmentAr', 'team',
+                         'passwordHash', 'passwordSetAt', 'status', 'invited',
+                         'photo_url', 'updatedAt'
+                       ]);
+      allow update: if request.resource.data.email == resource.data.email &&
+                       request.resource.data.role == resource.data.role &&
+                       (!('photo_url' in request.resource.data) || (request.resource.data.photo_url is string && request.resource.data.photo_url.size() < 250000)) &&
+                       (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 150)) &&
+                       (!('passwordHash' in request.resource.data) || (request.resource.data.passwordHash is string && request.resource.data.passwordHash.size() >= 64 && request.resource.data.passwordHash.size() <= 200)) &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                         'name', 'nameEn', 'nameAr', 'agent_name',
+                         'department', 'departmentAr', 'team',
+                         'passwordHash', 'passwordSetAt', 'status', 'invited',
+                         'photo_url', 'updatedAt'
+                       ]);
+      allow delete: if false;
     }
 
-    // Invitations collection: Secured against tampering
+    // Invitations collection: Single-doc lookup only (no list), strict schema & role bounds
     match /invitations/{inviteId} {
-      allow read: if true;
-      allow create, update: if request.resource.data.email is string &&
-                               request.resource.data.email.size() >= 5 &&
-                               request.resource.data.status in ['invited', 'accepted', 'expired'];
-      allow delete: if false; // Prevent deleting invitation audit logs
+      allow get: if true;
+      allow list: if false;
+      allow create: if inviteId.matches('^inv_[a-z0-9_]+$') &&
+                       isValidEmail(request.resource.data.email) &&
+                       request.resource.data.status in ['invited', 'accepted', 'expired'] &&
+                       (!('role' in request.resource.data) || request.resource.data.role in ['agent', 'tl', 'manager', 'chief']) &&
+                       request.resource.data.keys().hasOnly([
+                         'email', 'name', 'role', 'department', 'team',
+                         'invitedBy', 'status', 'invitedAt', 'expiresAt', 'acceptedAt'
+                       ]);
+      allow update: if request.resource.data.email == resource.data.email &&
+                       request.resource.data.status in ['invited', 'accepted', 'expired'] &&
+                       (!('role' in request.resource.data) || request.resource.data.role in ['agent', 'tl', 'manager', 'chief']) &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                         'name', 'role', 'department', 'team',
+                         'invitedBy', 'status', 'invitedAt', 'expiresAt', 'acceptedAt'
+                       ]);
+      allow delete: if false;
     }
 
-    // Annual evaluations & criteria configurations
+    // Annual evaluations & config root: Never allow delete or empty roster wipe
     match /annual_evaluations/{evalId} {
       allow read: if true;
-      // Prevent deleting the system config root
-      allow delete: if evalId != 'config_roster_and_criteria';
-      allow create, update: if request.resource.data is map;
+      allow delete: if false;
+      allow create, update: if (
+        evalId == 'config_roster_and_criteria' &&
+        request.resource.data is map &&
+        request.resource.data.is_clean_slate_v5 == true &&
+        request.resource.data.departments is list &&
+        request.resource.data.departments.size() > 0 &&
+        request.resource.data.employees is list &&
+        request.resource.data.employees.size() > 0
+      ) || (
+        evalId.matches('^20[2-3][0-9]_Annual_[a-z0-9_]+$') &&
+        request.resource.data is map &&
+        request.resource.data.year in ['2026', '2027', '2028', '2029', '2030'] &&
+        request.resource.data.period == 'Annual' &&
+        request.resource.data.status in ['draft', 'self_submitted', 'manager_finalized'] &&
+        request.resource.data.employee_name is string &&
+        request.resource.data.employee_name.size() > 0 &&
+        request.resource.data.employee_name.size() <= 150 &&
+        (!('self_overall_score' in request.resource.data) || (request.resource.data.self_overall_score is number && request.resource.data.self_overall_score >= 0 && request.resource.data.self_overall_score <= 5)) &&
+        (!('manager_overall_score' in request.resource.data) || (request.resource.data.manager_overall_score is number && request.resource.data.manager_overall_score >= 0 && request.resource.data.manager_overall_score <= 5)) &&
+        (!('self_comments' in request.resource.data) || (request.resource.data.self_comments is string && request.resource.data.self_comments.size() <= 5000)) &&
+        (!('manager_comments' in request.resource.data) || (request.resource.data.manager_comments is string && request.resource.data.manager_comments.size() <= 5000)) &&
+        (!('manager_strengths' in request.resource.data) || (request.resource.data.manager_strengths is string && request.resource.data.manager_strengths.size() <= 5000)) &&
+        (!('manager_improvements' in request.resource.data) || (request.resource.data.manager_improvements is string && request.resource.data.manager_improvements.size() <= 5000))
+      );
     }
 
-    // Custom Criteria & Departments
+    // Legacy unused config collections locked to authenticated Super Admin only
     match /evaluation_criteria/{critId} {
-      allow read: if true;
-      allow create, update: if request.resource.data.name is string && request.resource.data.name.size() > 0;
-      allow delete: if true;
+      allow read, write: if isAdmin();
     }
 
     match /evaluation_departments/{deptId} {
-      allow read: if true;
-      allow create, update: if request.resource.data.name is string && request.resource.data.name.size() > 0;
-      allow delete: if true;
+      allow read, write: if isAdmin();
     }
 
     match /evaluation_employees/{empId} {
-      allow read: if true;
-      allow create, update: if request.resource.data.name is string && request.resource.data.name.size() > 0;
-      allow delete: if true;
+      allow read, write: if isAdmin();
     }
 
-    // Team members directory
     match /team_members/{memberId} {
-      allow read: if true;
-      allow create, update: if request.resource.data.name is string;
-      allow delete: if isAuthenticated() && (isAdmin() || isManager());
+      allow read, write: if isAdmin();
     }
 
     // KPI Columns configuration (Super Admin only can edit KPIs)

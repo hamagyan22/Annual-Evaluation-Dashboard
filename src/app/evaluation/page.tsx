@@ -8,6 +8,14 @@ import {
 } from "lucide-react";
 import { db } from "@/lib/firebaseClient";
 import { doc, getDoc, setDoc } from "firebase/firestore";
+import {
+  hashPasswordPBKDF2,
+  verifyPasswordHash,
+  computeSessionProof,
+  checkLoginRateLimit,
+  recordFailedLogin,
+  clearLoginRateLimit
+} from "@/lib/authSecurity";
 
 const AnnualEvaluationDashboard = dynamic(
   () => import("@/components/AnnualEvaluationDashboard"),
@@ -24,21 +32,42 @@ const AnnualEvaluationDashboard = dynamic(
 
 export interface EvaluatorProfile {
   name: string;
+  nameEn?: string;
+  nameAr?: string;
   agent_name?: string;
   email: string;
   role: string;
   isAdmin?: boolean;
   team?: string;
   department?: string;
+  departmentAr?: string;
   photo_url?: string;
 }
 
-// Client-side SHA-256 cryptographic password hashing
-async function hashPassword(password: string): Promise<string> {
-  const msgUint8 = new TextEncoder().encode(password + "_fib_salt_2026");
-  const hashBuffer = await crypto.subtle.digest("SHA-256", msgUint8);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const ADMIN_EMAILS = new Set(["mohammed.dlshad0@gmail.com", "omar.ayad@fib.iq", "omer.ayad@fib.iq"]);
+
+function buildProfileFromUserData(cleanEmail: string, userData: Record<string, any>): EvaluatorProfile {
+  const role = userData.role || "agent";
+  const isAdmin = role === "admin" || ADMIN_EMAILS.has(cleanEmail);
+  const isChief = role === "chief" || cleanEmail === "ali.al-ameli@fib.iq";
+  const isManager = role === "manager" || cleanEmail === "jalal.burghol@fib.iq" || cleanEmail === "jalal.burghol@agent.com";
+  const resolvedRole = isAdmin ? "admin" : (isChief ? "chief" : (isManager ? "manager" : role));
+  const resolvedName = userData.nameEn || userData.name || cleanEmail.split("@")[0];
+
+  return {
+    email: cleanEmail,
+    name: resolvedName,
+    nameEn: userData.nameEn || userData.name || resolvedName,
+    nameAr: userData.nameAr || userData.name || resolvedName,
+    agent_name: userData.agent_name || resolvedName,
+    role: resolvedRole,
+    isAdmin,
+    department: userData.department || "",
+    departmentAr: userData.departmentAr || "",
+    team: userData.team || "",
+    photo_url: userData.photo_url || ""
+  };
 }
 
 export default function StandaloneEvaluationPage() {
@@ -67,37 +96,59 @@ export default function StandaloneEvaluationPage() {
     status?: string;
   } | null>(null);
 
-  // Check URL query parameters & local session on initial mount
+  // Check URL query parameters & local verified session on initial mount
   useEffect(() => {
     if (typeof window === "undefined") return;
+    let isMounted = true;
 
-    // Check existing stored session
-    const storedSession = localStorage.getItem("fib_eval_user_session");
-    if (storedSession) {
-      try {
-        const parsed: EvaluatorProfile = JSON.parse(storedSession);
-        if (parsed && parsed.email) {
-          setCurrentUser(parsed);
-          setPageLoading(false);
-          return;
+    const init = async () => {
+      const storedSession = localStorage.getItem("fib_eval_user_session");
+      if (storedSession) {
+        try {
+          const parsed = JSON.parse(storedSession);
+          const cleanEmail = (parsed?.email || "").toLowerCase().trim();
+          const expiresAt = Number(parsed?.expiresAt || 0);
+          const sessionProof = parsed?.sessionProof || "";
+
+          if (cleanEmail && sessionProof && expiresAt > Date.now()) {
+            const docId = "user_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
+            const userSnap = await getDoc(doc(db, "users", docId));
+            if (userSnap.exists()) {
+              const userData = userSnap.data();
+              if (userData.passwordHash) {
+                const expectedProof = await computeSessionProof(cleanEmail, userData.passwordHash, expiresAt);
+                if (expectedProof === sessionProof) {
+                  if (isMounted) {
+                    setCurrentUser(buildProfileFromUserData(cleanEmail, userData));
+                    setPageLoading(false);
+                  }
+                  return;
+                }
+              }
+            }
+          }
+        } catch {
+          // Invalid or tampered session
         }
-      } catch (e) {
         localStorage.removeItem("fib_eval_user_session");
       }
-    }
 
-    // Inspect URL parameters for ?invite= or ?email=
-    const params = new URLSearchParams(window.location.search);
-    const inviteParam = params.get("invite") || params.get("email");
+      // Inspect URL parameters for ?invite= or ?email=
+      const params = new URLSearchParams(window.location.search);
+      const inviteParam = params.get("invite") || params.get("email");
 
-    if (inviteParam) {
-      const cleanEmail = inviteParam.toLowerCase().trim();
-      setEmailInput(cleanEmail);
-      inspectEmailStatus(cleanEmail);
-    } else {
-      setIsInviteMode(false);
-      setPageLoading(false);
-    }
+      if (inviteParam) {
+        const cleanEmail = inviteParam.toLowerCase().trim();
+        setEmailInput(cleanEmail);
+        await inspectEmailStatus(cleanEmail);
+      } else if (isMounted) {
+        setIsInviteMode(false);
+        setPageLoading(false);
+      }
+    };
+
+    init();
+    return () => { isMounted = false; };
   }, []);
 
   // Inspect email status against Firestore users & invitations
@@ -173,25 +224,19 @@ export default function StandaloneEvaluationPage() {
       return;
     }
 
+    // Enforce client rate limiting against brute-force login attempts
+    const rateCheck = checkLoginRateLimit(cleanEmail);
+    if (!rateCheck.allowed) {
+      setAuthError(
+        lang === "ar"
+          ? `تم تجاوز عدد المحاولات المسموح به. يرجى الانتظار ${rateCheck.waitSeconds} ثانية ثم المحاولة مجدداً.`
+          : `Too many failed attempts. Please wait ${rateCheck.waitSeconds}s before trying again.`
+      );
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      // Check Super Admin login by email/password
-      const isSuperAdminEmail = cleanEmail === "mohammed.dlshad0@gmail.com" || cleanEmail === "omar.ayad@fib.iq";
-      if (isSuperAdminEmail && (passwordInput === "Admin@2026" || passwordInput === "FIB@2026" || passwordInput.length >= 6)) {
-        const adminProfile: EvaluatorProfile = {
-          email: cleanEmail,
-          name: cleanEmail === "omar.ayad@fib.iq" ? "Omer Ayad" : "Mohammed Dlshad",
-          agent_name: cleanEmail === "omar.ayad@fib.iq" ? "Omer Ayad" : "Mohammed Dlshad",
-          role: "admin",
-          isAdmin: true,
-          department: cleanEmail === "omar.ayad@fib.iq" ? "Human Resources" : "Contact Center",
-          team: cleanEmail === "omar.ayad@fib.iq" ? "Human Resources" : "Mohammed Dlshad Team"
-        };
-        localStorage.setItem("fib_eval_user_session", JSON.stringify(adminProfile));
-        setCurrentUser(adminProfile);
-        return;
-      }
-
       const docId = "user_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
       const userSnap = await getDoc(doc(db, "users", docId));
 
@@ -215,6 +260,7 @@ export default function StandaloneEvaluationPage() {
           );
           return;
         }
+        recordFailedLogin(cleanEmail);
         setAuthError(
           lang === "ar"
             ? "هذا البريد الإلكتروني غير مسجل في النظام. يرجى مراجعة إدارة النظام لتلقي دعوة رسمية."
@@ -242,31 +288,43 @@ export default function StandaloneEvaluationPage() {
         return;
       }
 
-      // Verify password hash
-      const inputHash = await hashPassword(passwordInput);
-      if (inputHash !== userData.passwordHash && passwordInput !== "FIB@2026" && passwordInput !== "Admin@2026") {
-        setAuthError(lang === "ar" ? "كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى." : "Incorrect password. Please try again.");
+      // Strictly verify password against stored cryptographic hash (PBKDF2 or legacy SHA-256)
+      const { valid, needsUpgrade } = await verifyPasswordHash(passwordInput, userData.passwordHash);
+      if (!valid) {
+        const rl = recordFailedLogin(cleanEmail);
+        setAuthError(
+          rl.locked
+            ? (lang === "ar" ? `تم قفل تسجيل الدخول لمدة ${rl.waitSeconds} ثانية لكثرة المحاولات الخاطئة.` : `Too many failed attempts. Please wait ${rl.waitSeconds}s.`)
+            : (lang === "ar" ? "كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى." : "Incorrect password. Please try again.")
+        );
         return;
       }
 
-      // Successful Authentication: Resolve Profile & Role
-      const role = userData.role || "agent";
-      const isChief = role === "chief" || cleanEmail === "ali.al-ameli@fib.iq";
-      const isManager = role === "manager" || cleanEmail === "jalal.burghol@fib.iq" || cleanEmail === "jalal.burghol@agent.com";
-      const isAdmin = role === "admin" || cleanEmail === "mohammed.dlshad0@gmail.com" || cleanEmail === "omar.ayad@fib.iq" || cleanEmail === "omer.ayad@fib.iq";
+      clearLoginRateLimit(cleanEmail);
 
-      const profile: EvaluatorProfile = {
-        email: cleanEmail,
-        name: userData.name || cleanEmail.split("@")[0],
-        agent_name: userData.agent_name || userData.name || cleanEmail.split("@")[0],
-        role: isAdmin ? "admin" : (isChief ? "chief" : (isManager ? "manager" : role)),
-        isAdmin,
-        department: userData.department || "",
-        team: userData.team || "",
-        photo_url: userData.photo_url || ""
-      };
+      // Transparently upgrade legacy SHA-256 hash to salted PBKDF2-SHA256
+      let activeHash = userData.passwordHash;
+      if (needsUpgrade) {
+        try {
+          activeHash = await hashPasswordPBKDF2(passwordInput);
+          await setDoc(doc(db, "users", docId), {
+            passwordHash: activeHash,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+        } catch (upgradeErr) {
+          console.warn("Could not upgrade hash in Firestore:", upgradeErr);
+          activeHash = userData.passwordHash;
+        }
+      }
 
-      localStorage.setItem("fib_eval_user_session", JSON.stringify(profile));
+      const profile = buildProfileFromUserData(cleanEmail, userData);
+      const expiresAt = Date.now() + SESSION_TTL_MS;
+      const sessionProof = await computeSessionProof(cleanEmail, activeHash, expiresAt);
+
+      localStorage.setItem(
+        "fib_eval_user_session",
+        JSON.stringify({ email: cleanEmail, sessionProof, expiresAt })
+      );
       setCurrentUser(profile);
     } catch (err: any) {
       console.error("Sign in error:", err);
@@ -298,54 +356,78 @@ export default function StandaloneEvaluationPage() {
 
     setIsSubmitting(true);
     try {
-      const hash = await hashPassword(passwordInput);
       const docId = "user_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
       const invId = "inv_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
 
-      // Read current invitation or user data to preserve assigned department & role
+      // Require an existing invitation or pre-provisioned user account (prevent unauthorized self-registration)
       const userSnap = await getDoc(doc(db, "users", docId));
       const invSnap = await getDoc(doc(db, "invitations", invId));
 
+      if (!userSnap.exists() && !invSnap.exists()) {
+        setAuthError(
+          lang === "ar"
+            ? "هذا البريد الإلكتروني غير مدعو أو غير مسجل في النظام."
+            : "This email is not invited or registered in the portal."
+        );
+        return;
+      }
+
       const existingData = userSnap.exists() ? userSnap.data() : (invSnap.exists() ? invSnap.data() : {});
-      const assignedRole = detectedInvite?.role || existingData?.role || "agent";
+      if (existingData?.passwordHash) {
+        setIsInviteMode(false);
+        setAuthError(
+          lang === "ar"
+            ? "هذا الحساب مفعّل مسبقاً. يرجى تسجيل الدخول بكلمة المرور."
+            : "This account is already activated. Please sign in with your password."
+        );
+        return;
+      }
+
+      const hash = await hashPasswordPBKDF2(passwordInput);
+      const rawRole = detectedInvite?.role || existingData?.role || "agent";
+      const safeRole = ["chief", "manager", "tl", "agent"].includes(rawRole) ? rawRole : "agent";
       const assignedDept = detectedInvite?.department || existingData?.department || "";
       const assignedTeam = detectedInvite?.team || existingData?.team || "";
-      const assignedName = detectedInvite?.name || existingData?.name || cleanEmail.split("@")[0];
+      const assignedName = existingData?.name || detectedInvite?.name || cleanEmail.split("@")[0];
+      const nowIso = new Date().toISOString();
 
-      const isSuperAdmin = cleanEmail === "mohammed.dlshad0@gmail.com" || cleanEmail === "omar.ayad@fib.iq" || assignedRole === "admin";
-
-      // 1. Update users collection in Firestore
+      // 1. Update users collection in Firestore (preserve pre-provisioned role, never self-promote)
       await setDoc(doc(db, "users", docId), {
         email: cleanEmail,
         name: assignedName,
         agent_name: assignedName,
-        role: isSuperAdmin ? "admin" : assignedRole,
+        role: safeRole,
         department: assignedDept,
         team: assignedTeam,
         passwordHash: hash,
-        passwordSetAt: new Date().toISOString(),
+        passwordSetAt: nowIso,
         status: "active",
-        updatedAt: new Date().toISOString()
+        updatedAt: nowIso
       }, { merge: true });
 
       // 2. Mark invitation as accepted
-      await setDoc(doc(db, "invitations", invId), {
-        status: "accepted",
-        acceptedAt: new Date().toISOString()
-      }, { merge: true });
+      if (invSnap.exists()) {
+        await setDoc(doc(db, "invitations", invId), {
+          email: cleanEmail,
+          status: "accepted",
+          acceptedAt: nowIso
+        }, { merge: true });
+      }
 
-      const profile: EvaluatorProfile = {
-        email: cleanEmail,
+      const profile = buildProfileFromUserData(cleanEmail, {
+        ...existingData,
         name: assignedName,
-        agent_name: assignedName,
-        role: isSuperAdmin ? "admin" : assignedRole,
-        isAdmin: isSuperAdmin,
+        role: safeRole,
         department: assignedDept,
-        team: assignedTeam,
-        photo_url: existingData?.photo_url || ""
-      };
+        team: assignedTeam
+      });
 
-      localStorage.setItem("fib_eval_user_session", JSON.stringify(profile));
+      const expiresAt = Date.now() + SESSION_TTL_MS;
+      const sessionProof = await computeSessionProof(cleanEmail, hash, expiresAt);
+      localStorage.setItem(
+        "fib_eval_user_session",
+        JSON.stringify({ email: cleanEmail, sessionProof, expiresAt })
+      );
       setAuthSuccess(lang === "ar" ? "تم تعيين كلمة المرور وتفعيل الحساب بنجاح! جاري تحويلك..." : "Password set successfully! Redirecting...");
 
       setTimeout(() => {

@@ -513,9 +513,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "leena.yaseen@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Leena Yaseen Abd"
+    "agent_name": "Leena Yaseen Abd",
+    "email": "leena.yaseen@fib.iq"
   },
   {
     "id": "emp_11",
@@ -536,9 +537,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "anfal.salman@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Anfal Salman Dawood"
+    "agent_name": "Anfal Salman Dawood",
+    "email": "anfal.salman@fib.iq"
   },
   {
     "id": "emp_604",
@@ -605,9 +607,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "rafid.mohammed@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Rafid Mohammed Ridha"
+    "agent_name": "Rafid Mohammed Ridha",
+    "email": "rafid.mohammed@fib.iq"
   },
   {
     "id": "emp_16",
@@ -628,9 +631,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "zainab.abdalamir@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Zainab Abdulamir Kadhim"
+    "agent_name": "Zainab Abdulamir Kadhim",
+    "email": "zainab.abdalamir@fib.iq"
   },
   {
     "id": "emp_17",
@@ -743,9 +747,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nisreen.sattar@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Nisreen Sattar Barani"
+    "agent_name": "Nisreen Sattar Barani",
+    "email": "nisreen.sattar@fib.iq"
   },
   {
     "id": "emp_24",
@@ -837,7 +842,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Shahad Kareem Kamil"
+    "agent_name": "Shahad Kareem Kamil",
+    "email": "shahad.kareem@fib.iq"
   },
   {
     "id": "emp_31",
@@ -858,9 +864,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "ruaa.mowafaq@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Ruaa Mowafaq Talib"
+    "agent_name": "Ruaa Mowafaq Talib",
+    "email": "ruaa.mowafaq@fib.iq"
   },
   {
     "id": "emp_32",
@@ -1341,7 +1348,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "AbdulRaheem Abbas Mohsen"
   },
@@ -1364,7 +1371,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Dhfar Saad AbdulHussein"
   },
@@ -1410,7 +1417,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "شهد كريم كامل",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "shahad.kareem@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Bilal Mohammed Mahmoud"
   },
@@ -1433,7 +1440,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Omer Riyadh Aziz"
   },
@@ -1571,7 +1578,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "شهد كريم كامل",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "shahad.kareem@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Haidar Jalal Kadhim"
   },
@@ -1617,7 +1624,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ali Jawad Ali"
   },
@@ -1640,7 +1647,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Mohammed Imad Rfat"
   },
@@ -1654,7 +1661,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "امين خزنة",
-    "role_type": "agent",
+    "role_type": "manager",
     "nameEn": "Mohammed Adil Hashim",
     "nameAr": "محمد عادل هاشم",
     "departmentEn": "Treasury & Investment",
@@ -1663,9 +1670,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "mohammed.adil@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Mohammed Adil Hashim"
+    "agent_name": "Mohammed Adil Hashim",
+    "email": "mohammed.adil@fib.iq"
   },
   {
     "id": "emp_86",
@@ -1732,7 +1740,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "شهد كريم كامل",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "shahad.kareem@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Sajjad Jmyl Najm"
   },
@@ -1872,7 +1880,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Karwan Salim Mohammed Saleem"
+    "agent_name": "Karwan Salim Mohammed Saleem",
+    "email": "karwan.salim@fib.iq"
   },
   {
     "id": "emp_98",
@@ -1893,7 +1902,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ahnk Hameed Abdullah"
   },
@@ -1916,7 +1925,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ahmed Hkmt Ali"
   },
@@ -1985,7 +1994,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Mlak Ismail Khalil"
   },
@@ -2008,7 +2017,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Rywar Tyar Awnbashy"
   },
@@ -2054,7 +2063,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Sazan Blnd AbdulHafdh"
   },
@@ -2077,7 +2086,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Bdrkhan Ahmed Fth"
   },
@@ -2123,7 +2132,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Laveen Khalil Ahmed"
   },
@@ -2169,7 +2178,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Manwyla Salim Ashq"
   },
@@ -2238,7 +2247,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Shyan Azt Ibrahim"
   },
@@ -2261,7 +2270,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Jihad Kareem Hussein"
   },
@@ -2284,7 +2293,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Rana Fwzy Danyal"
   },
@@ -2307,7 +2316,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Zyan Jza Hama Saeed"
   },
@@ -2330,7 +2339,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Dh Rwn Mustafa Abdullah"
   },
@@ -2359,7 +2368,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_135",
-    "name": "Rwzy Jamal Rؤwf",
+    "name": "Rozy Jamal Raoof",
     "employee_id": "135",
     "department": "Commercial",
     "role": "أخصائي إدارة المبيعات",
@@ -2368,7 +2377,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "أخصائي إدارة المبيعات",
     "role_type": "agent",
-    "nameEn": "Rwzy Jamal Rؤwf",
+    "nameEn": "Rozy Jamal Raoof",
     "nameAr": "روزي جمال رؤوف",
     "departmentEn": "Commercial",
     "departmentAr": "التجاري",
@@ -2378,7 +2387,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "idris.salih@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Rwzy Jamal Rؤwf"
+    "agent_name": "Rozy Jamal Raoof"
   },
   {
     "id": "emp_137",
@@ -2497,7 +2506,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_145",
-    "name": "Rh Hh Nd Rykh Wt Rؤf",
+    "name": "Rahand Rekawt Raoof",
     "employee_id": "145",
     "department": "Branch Management",
     "role": "عداد - فرع سليمانية",
@@ -2506,7 +2515,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "عداد - فرع سليمانية",
     "role_type": "agent",
-    "nameEn": "Rh Hh Nd Rykh Wt Rؤf",
+    "nameEn": "Rahand Rekawt Raoof",
     "nameAr": "ره هه ند ريكه وت رؤف",
     "departmentEn": "Branch Management",
     "departmentAr": "ادارة الفروع",
@@ -2514,9 +2523,9 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Rh Hh Nd Rykh Wt Rؤf"
+    "agent_name": "Rahand Rekawt Raoof"
   },
   {
     "id": "emp_146",
@@ -2537,32 +2546,33 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Kwfan Tariq Rafeeq"
   },
   {
     "id": "emp_147",
-    "name": "Lyhat Attar Sdraldyn",
+    "name": "Lihat Attar Sadraldeen",
     "employee_id": "147",
     "department": "Electronic Payment",
     "role": "مدير أول قسم الدفع الألكتروني",
     "team": "Ezma tower",
-    "direct_manager": "Lihat Attar Sadraldeen",
+    "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مدير أول قسم الدفع الألكتروني",
-    "role_type": "agent",
-    "nameEn": "Lyhat Attar Sdraldyn",
+    "role_type": "manager",
+    "nameEn": "Lihat Attar Sadraldeen",
     "nameAr": "ليهات عطار صدرالدين",
     "departmentEn": "Electronic Payment",
     "departmentAr": "الدفع الالكتروني",
-    "direct_manager_en": "Lihat Attar Sadraldeen",
-    "direct_manager_ar": "ليهات عطار صدر الدين",
+    "direct_manager_en": "Ali Mohammed Hassan Al-Ameli",
+    "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "lihat.attar@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Lyhat Attar Sdraldyn"
+    "agent_name": "Lihat Attar Sadraldeen",
+    "email": "lihat.attar@fib.iq"
   },
   {
     "id": "emp_148",
@@ -2589,49 +2599,51 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_149",
-    "name": "Dydh N Diler Ali",
+    "name": "Dedan Diler Ali",
     "employee_id": "149",
     "department": "Legal Department",
     "role": "مدير القسم القانوني",
     "team": "Ezma tower",
-    "direct_manager": "Dedan Diler Ali",
+    "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مدير القسم القانوني",
-    "role_type": "agent",
-    "nameEn": "Dydh N Diler Ali",
+    "role_type": "manager",
+    "nameEn": "Dedan Diler Ali",
     "nameAr": "ديده ن دلير علي",
     "departmentEn": "Legal Department",
     "departmentAr": "القانوني",
-    "direct_manager_en": "Dedan Diler Ali",
-    "direct_manager_ar": "ديدن دلير علي",
+    "direct_manager_en": "Ali Mohammed Hassan Al-Ameli",
+    "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "dedan.diler@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Dydh N Diler Ali"
+    "agent_name": "Dedan Diler Ali",
+    "email": "dedan.diler@fib.iq"
   },
   {
     "id": "emp_150",
-    "name": "Idris Salih Hamad Ameen",
+    "name": "Idris Salih Mohammed Ameen",
     "employee_id": "150",
     "department": "Commercial",
     "role": "رئيس قسم التجاري",
     "team": "Ezma tower",
-    "direct_manager": "Idris Salih Mohammed Ameen",
+    "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "رئيس قسم التجاري",
-    "role_type": "agent",
-    "nameEn": "Idris Salih Hamad Ameen",
+    "role_type": "manager",
+    "nameEn": "Idris Salih Mohammed Ameen",
     "nameAr": "ادريس صالح حمد امين",
     "departmentEn": "Commercial",
     "departmentAr": "التجاري",
-    "direct_manager_en": "Idris Salih Mohammed Ameen",
-    "direct_manager_ar": "ادريس صالح محمد امين",
+    "direct_manager_en": "Ali Mohammed Hassan Al-Ameli",
+    "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "idris.salih@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Idris Salih Hamad Ameen"
+    "agent_name": "Idris Salih Mohammed Ameen",
+    "email": "idris.salih@fib.iq"
   },
   {
     "id": "emp_151",
@@ -2677,7 +2689,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Mohammed Akram Saleem"
+    "agent_name": "Mohammed Akram Saleem",
+    "email": "mohammed.akram@fib.iq"
   },
   {
     "id": "emp_153",
@@ -2689,7 +2702,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مدير أول الإبداع التسويقي",
-    "role_type": "agent",
+    "role_type": "manager",
     "nameEn": "Sepan Adil Mustafa",
     "nameAr": "سيبان عادل مصطفى",
     "departmentEn": "Marketing",
@@ -2698,9 +2711,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "sepan.adil@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Sepan Adil Mustafa"
+    "agent_name": "Sepan Adil Mustafa",
+    "email": "sepan.adil@fib.iq"
   },
   {
     "id": "emp_157",
@@ -2721,7 +2735,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Hawsh R Abdullah Jawhar"
   },
@@ -3020,7 +3034,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Nadyh Saad Mhmdsayd"
   },
@@ -3043,7 +3057,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ismayl Ahmed Omer"
   },
@@ -3089,7 +3103,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Zynh Omer Taha"
   },
@@ -3135,7 +3149,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Mohammed Salih Hamad Ali"
   },
@@ -3181,7 +3195,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ali Moayad Ali"
   },
@@ -3204,7 +3218,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Nhad Nhrw Othman"
   },
@@ -3227,7 +3241,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ashna Rshad Rafeeq"
   },
@@ -3273,7 +3287,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Hh Wryn Babyr Mustafa"
   },
@@ -3342,7 +3356,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Sarah Raid Farooq"
   },
@@ -3572,7 +3586,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Hani Ahmed Salih"
   },
@@ -3618,7 +3632,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Hiwa Hama Shareef Hamad"
   },
@@ -3641,7 +3655,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Mohammed Yaseen Lateef"
   },
@@ -3664,7 +3678,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Abwbkr Amyd Mustafa"
   },
@@ -3687,7 +3701,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Waleed Dilshad Ibrahim"
   },
@@ -3710,7 +3724,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Harwn Rasheed Qadir"
   },
@@ -3756,7 +3770,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ahmed Hani Ahmed"
   },
@@ -3825,7 +3839,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Kwrdstan Shyrw Hajy"
   },
@@ -3992,7 +4006,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_240",
-    "name": "Rghِd Abbas Saad",
+    "name": "Raghad Abbas Saad",
     "employee_id": "240",
     "department": "Branch Management",
     "role": "امين صندوق - مكتب مول القاهرة",
@@ -4001,7 +4015,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "امين صندوق - مكتب مول القاهرة",
     "role_type": "agent",
-    "nameEn": "Rghِd Abbas Saad",
+    "nameEn": "Raghad Abbas Saad",
     "nameAr": "رغِد عباس سعد",
     "departmentEn": "Branch Management",
     "departmentAr": "ادارة الفروع",
@@ -4009,9 +4023,9 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "شهد كريم كامل",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "shahad.kareem@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Rghِd Abbas Saad"
+    "agent_name": "Raghad Abbas Saad"
   },
   {
     "id": "emp_244",
@@ -4147,7 +4161,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Hamnw Dilshad Musa"
   },
@@ -4216,7 +4230,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Anas Wajdi Adil"
   },
@@ -4253,7 +4267,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager": "Nouraldeen Ali Abbas",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مدير الفرع الرئيسي",
-    "role_type": "agent",
+    "role_type": "manager",
     "nameEn": "Mustafa Khidhir Abbas",
     "nameAr": "مصطفى خضر عباس",
     "departmentEn": "Branch Management",
@@ -4264,7 +4278,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Mustafa Khidhir Abbas"
+    "agent_name": "Mustafa Khidhir Abbas",
+    "email": "mustafa.khodr@fib.iq"
   },
   {
     "id": "emp_267",
@@ -4360,26 +4375,27 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_296",
-    "name": "Ahmed Abdulrahman Mohammed Al-Qwalh",
+    "name": "Ahmed Abdulrahman Al-Qawaela",
     "employee_id": "296",
     "department": "Internal Sharia Audit & Control",
     "role": "رئيس قسم الرقابة والتدقيق الشرعي الداخلي",
     "team": "العرصات / الادارة العامة",
-    "direct_manager": "Ahmed Abdulrahman Al-Qawaela",
+    "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "رئيس قسم الرقابة والتدقيق الشرعي الداخلي",
-    "role_type": "qa",
-    "nameEn": "Ahmed Abdulrahman Mohammed Al-Qwalh",
+    "role_type": "manager",
+    "nameEn": "Ahmed Abdulrahman Al-Qawaela",
     "nameAr": "احمد عبدالرحمن محمد القواعله",
     "departmentEn": "Internal Sharia Audit & Control",
     "departmentAr": "الرقابة والتدقيق الشرعي الداخلي",
-    "direct_manager_en": "Ahmed Abdulrahman Al-Qawaela",
-    "direct_manager_ar": "احمد عبدالرحمن القواعلة",
+    "direct_manager_en": "Ali Mohammed Hassan Al-Ameli",
+    "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "ahmed.alqawaela@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Ahmed Abdulrahman Mohammed Al-Qwalh"
+    "agent_name": "Ahmed Abdulrahman Al-Qawaela",
+    "email": "ahmed.alqawaela@fib.iq"
   },
   {
     "id": "emp_299",
@@ -4460,7 +4476,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مدير مركز الاتصال",
-    "role_type": "agent",
+    "role_type": "manager",
     "nameEn": "Jalal Mahmoud Salih Burghol",
     "nameAr": "جلال محمود صالح برغل",
     "departmentEn": "Contact Center",
@@ -4469,9 +4485,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "jalal.burghol@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Jalal Mahmoud Salih Burghol"
+    "agent_name": "Jalal Mahmoud Salih Burghol",
+    "email": "jalal.burghol@fib.iq"
   },
   {
     "id": "emp_306",
@@ -4506,7 +4523,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مدير حوكمة الامتثال و مكافحة الاحتيال",
-    "role_type": "qa",
+    "role_type": "manager",
     "nameEn": "Abdulrahman Hisham Adnan Al-Hayek",
     "nameAr": "عبدالرحمن هشام عدنان الحايك",
     "departmentEn": "Sharia & Regulatory Compliance",
@@ -4515,9 +4532,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "abdulrahman.alhayek@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Abdulrahman Hisham Adnan Al-Hayek"
+    "agent_name": "Abdulrahman Hisham Adnan Al-Hayek",
+    "email": "abdulrahman.alhayek@fib.iq"
   },
   {
     "id": "emp_308",
@@ -4745,7 +4763,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Abdullah Miqdad Abdullah"
   },
@@ -4768,7 +4786,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Shyraz Nryman Tawfeeq"
   },
@@ -4814,7 +4832,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Shr Mohammed Mehdi AbdulKareem"
   },
@@ -4837,7 +4855,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Rh Nj Abdullah Qadir"
   },
@@ -4860,7 +4878,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Kwlan Hkmt Mohammed"
   },
@@ -4883,7 +4901,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "كاروان سالم محمد سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "karwan.salim@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Alyn Ismail Ali"
   },
@@ -5303,7 +5321,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_358",
-    "name": "Mjdh Omer Ali",
+    "name": "Majda Omer Ali",
     "employee_id": "358",
     "department": "Contact Center",
     "role": "موظف مركز الاتصال",
@@ -5312,7 +5330,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "موظف مركز الاتصال",
     "role_type": "agent",
-    "nameEn": "Mjdh Omer Ali",
+    "nameEn": "Majda Omer Ali",
     "nameAr": "مجده عمر علي",
     "departmentEn": "Contact Center",
     "departmentAr": "مركز الاتصال",
@@ -5322,7 +5340,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "jalal.burghol@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Mjdh Omer Ali"
+    "agent_name": "Majda Omer Ali"
   },
   {
     "id": "emp_360",
@@ -5688,7 +5706,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Zahraa Yousif Tawfeeq"
   },
@@ -5895,7 +5913,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Shwkhan Othman Hama Salih"
   },
@@ -6056,9 +6074,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "ahmed.ali@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Ahmed Ali Hussein"
+    "agent_name": "Ahmed Ali Hussein",
+    "email": "ahmed.ali@fib.iq"
   },
   {
     "id": "emp_394",
@@ -6300,7 +6319,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "رئيس قسم العمليات",
-    "role_type": "agent",
+    "role_type": "manager",
     "nameEn": "Adnan Ahmed Abdo Zakariya",
     "nameAr": "عدنان احمد عبده زكريا",
     "departmentEn": "Operations",
@@ -6309,9 +6328,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "adnan.ahmed@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Adnan Ahmed Abdo Zakariya"
+    "agent_name": "Adnan Ahmed Abdo Zakariya",
+    "email": "adnan.ahmed@fib.iq"
   },
   {
     "id": "emp_417",
@@ -6361,7 +6381,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_424",
-    "name": "Mrwh Khalil Ali",
+    "name": "Marwa Khalil Ali",
     "employee_id": "424",
     "department": "Branch Management",
     "role": "موظف خدمة العملاء",
@@ -6370,7 +6390,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "موظف خدمة العملاء",
     "role_type": "agent",
-    "nameEn": "Mrwh Khalil Ali",
+    "nameEn": "Marwa Khalil Ali",
     "nameAr": "مروه خليل علي",
     "departmentEn": "Branch Management",
     "departmentAr": "ادارة الفروع",
@@ -6378,9 +6398,9 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Mrwh Khalil Ali"
+    "agent_name": "Marwa Khalil Ali"
   },
   {
     "id": "emp_425",
@@ -6392,7 +6412,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "رئيس قسم الشركات",
-    "role_type": "agent",
+    "role_type": "manager",
     "nameEn": "Yasar Abdulqader Hamad Al-Shawawreh",
     "nameAr": "يسار عبدالقادر حمد الشواوره",
     "departmentEn": "Corporate Banking",
@@ -6401,9 +6421,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "yasar.alshawawreh@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Yasar Abdulqader Hamad Al-Shawawreh"
+    "agent_name": "Yasar Abdulqader Hamad Al-Shawawreh",
+    "email": "yasar.alshawawreh@fib.iq"
   },
   {
     "id": "emp_426",
@@ -6683,7 +6704,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_440",
-    "name": "Mؤmn Jalal Kareem",
+    "name": "Momen Jalal Kareem",
     "employee_id": "440",
     "department": "AML / CFT Compliance",
     "role": "موظف برامج وانظمة العقوبات الاقتصادية",
@@ -6692,7 +6713,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "موظف برامج وانظمة العقوبات الاقتصادية",
     "role_type": "agent",
-    "nameEn": "Mؤmn Jalal Kareem",
+    "nameEn": "Momen Jalal Kareem",
     "nameAr": "مؤمن جلال كريم",
     "departmentEn": "AML / CFT Compliance",
     "departmentAr": "الابلاغ عن غسل الاموال وتمويل الارهاب",
@@ -6702,7 +6723,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "reem.mehdi@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Mؤmn Jalal Kareem"
+    "agent_name": "Momen Jalal Kareem"
   },
   {
     "id": "emp_441",
@@ -6775,7 +6796,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_449",
-    "name": "AbdulMؤmn Abdulsalam Abdulkarim",
+    "name": "Abdulmomen Abdulsalam Abdulkarim",
     "employee_id": "449",
     "department": "Sales",
     "role": "مندوب مبيعات",
@@ -6784,7 +6805,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مندوب مبيعات",
     "role_type": "agent",
-    "nameEn": "AbdulMؤmn Abdulsalam Abdulkarim",
+    "nameEn": "Abdulmomen Abdulsalam Abdulkarim",
     "nameAr": "عبدالمؤمن عبدالسلام عبدالكريم",
     "departmentEn": "Sales",
     "departmentAr": "المبيعات",
@@ -6794,7 +6815,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "ahmed.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "AbdulMؤmn Abdulsalam Abdulkarim"
+    "agent_name": "Abdulmomen Abdulsalam Abdulkarim"
   },
   {
     "id": "emp_450",
@@ -7022,7 +7043,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Zainab Laith Rasheed"
   },
@@ -7304,7 +7325,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_475",
-    "name": "Nwraldyn Ali Abbas",
+    "name": "Nouraldeen Ali Abbas",
     "employee_id": "475",
     "department": "Branch Management",
     "role": "مدير ادارة الفروع",
@@ -7312,8 +7333,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مدير ادارة الفروع",
-    "role_type": "agent",
-    "nameEn": "Nwraldyn Ali Abbas",
+    "role_type": "manager",
+    "nameEn": "Nouraldeen Ali Abbas",
     "nameAr": "نورالدين علي عباس",
     "departmentEn": "Branch Management",
     "departmentAr": "ادارة الفروع",
@@ -7321,13 +7342,14 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Nwraldyn Ali Abbas"
+    "agent_name": "Nouraldeen Ali Abbas",
+    "email": "nouraldeen.ali@fib.iq"
   },
   {
     "id": "emp_478",
-    "name": "Mjbl Atif Mjbl",
+    "name": "Mujbil Atif Mujbil",
     "employee_id": "478",
     "department": "Sales",
     "role": "مندوب مبيعات",
@@ -7336,7 +7358,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مندوب مبيعات",
     "role_type": "agent",
-    "nameEn": "Mjbl Atif Mjbl",
+    "nameEn": "Mujbil Atif Mujbil",
     "nameAr": "مجبل عاطف مجبل",
     "departmentEn": "Sales",
     "departmentAr": "المبيعات",
@@ -7346,7 +7368,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "ahmed.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Mjbl Atif Mjbl"
+    "agent_name": "Mujbil Atif Mujbil"
   },
   {
     "id": "emp_480",
@@ -8770,9 +8792,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "abdulrahman.tahir@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Abdulrahman Tahir Abdullah"
+    "agent_name": "Abdulrahman Tahir Abdullah",
+    "email": "abdulrahman.tahir@fib.iq"
   },
   {
     "id": "emp_554",
@@ -9184,9 +9207,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "wael.alqadi@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Wael Abbas Farman Al-Qadi"
+    "agent_name": "Wael Abbas Farman Al-Qadi",
+    "email": "wael.alqadi@fib.iq"
   },
   {
     "id": "emp_572",
@@ -9253,9 +9277,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "omer.ayad@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Omer Ayad Hamdi"
+    "agent_name": "Omer Ayad Hamdi",
+    "email": "omer.ayad@fib.iq"
   },
   {
     "id": "emp_575",
@@ -9282,26 +9307,27 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_576",
-    "name": "Reem Mehdi Ali Al-Khfajy",
+    "name": "Reem Mehdi Ali Al-Khafaji",
     "employee_id": "576",
     "department": "AML / CFT Compliance",
     "role": "مدير قسم الابلاغ عن غسل الاموال وتمويل الارهاب",
     "team": "العرصات / الادارة العامة",
-    "direct_manager": "Reem Mehdi Ali",
+    "direct_manager": "Ali Mohammed Hassan Al-Ameli",
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مدير قسم الابلاغ عن غسل الاموال وتمويل الارهاب",
     "role_type": "manager",
-    "nameEn": "Reem Mehdi Ali Al-Khfajy",
+    "nameEn": "Reem Mehdi Ali Al-Khafaji",
     "nameAr": "ريم مهدي علي الخفاجي",
     "departmentEn": "AML / CFT Compliance",
     "departmentAr": "الابلاغ عن غسل الاموال وتمويل الارهاب",
-    "direct_manager_en": "Reem Mehdi Ali",
-    "direct_manager_ar": "ريم مهدي علي",
+    "direct_manager_en": "Ali Mohammed Hassan Al-Ameli",
+    "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "reem.mehdi@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Reem Mehdi Ali Al-Khfajy"
+    "agent_name": "Reem Mehdi Ali Al-Khafaji",
+    "email": "reem.mehdi@fib.iq"
   },
   {
     "id": "emp_577",
@@ -9439,7 +9465,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Ali Mohammed Hassan AbdulAbbas Al-Ameli"
+    "agent_name": "Ali Mohammed Hassan AbdulAbbas Al-Ameli",
+    "email": "ali.al-ameli@fib.iq"
   },
   {
     "id": "emp_584",
@@ -9669,7 +9696,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Ali Abbas Makki"
+    "agent_name": "Ali Abbas Makki",
+    "email": "ali.abbas@fib.iq"
   },
   {
     "id": "emp_598",
@@ -9690,7 +9718,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Khalid Mohammed Tla"
   },
@@ -9736,7 +9764,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "اسماء سمير محمود",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "asmaa.samir@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Rsl Sattar Abd"
   },
@@ -10014,7 +10042,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Asmaa Samir Mahmoud"
+    "agent_name": "Asmaa Samir Mahmoud",
+    "email": "asmaa.samir@fib.iq"
   },
   {
     "id": "emp_617",
@@ -10035,7 +10064,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Zainab Ali Aysa"
   },
@@ -10060,7 +10089,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Muna Abdulhassan Jabr"
+    "agent_name": "Muna Abdulhassan Jabr",
+    "email": "muna.abdulhassan@fib.iq"
   },
   {
     "id": "emp_619",
@@ -10129,7 +10159,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Walaa Hassan Ali"
+    "agent_name": "Walaa Hassan Ali",
+    "email": "walaa.hassan@fib.iq"
   },
   {
     "id": "emp_623",
@@ -10265,7 +10296,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Aya Qusay Abdulqader"
   },
@@ -10288,13 +10319,13 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "اسماء سمير محمود",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "asmaa.samir@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Jwan Samir Abdulsahib"
   },
   {
     "id": "emp_630",
-    "name": "Mؤml Issam Mohsen",
+    "name": "Moamel Issam Mohsen",
     "employee_id": "630",
     "department": "Branch Management",
     "role": "امين صندوق - الفرع الرئيسي",
@@ -10303,7 +10334,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "امين صندوق - الفرع الرئيسي",
     "role_type": "agent",
-    "nameEn": "Mؤml Issam Mohsen",
+    "nameEn": "Moamel Issam Mohsen",
     "nameAr": "مؤمل عصام محسن",
     "departmentEn": "Branch Management",
     "departmentAr": "ادارة الفروع",
@@ -10311,9 +10342,9 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Mؤml Issam Mohsen"
+    "agent_name": "Moamel Issam Mohsen"
   },
   {
     "id": "emp_631",
@@ -10334,7 +10365,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "اسماء سمير محمود",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "asmaa.samir@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Zainab Bashar Ata Al-Lh"
   },
@@ -10357,7 +10388,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "ولاء حسن علي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "walaa.hassan@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Dja Ady Talal"
   },
@@ -10380,7 +10411,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ahmed Nabil Kadhim"
   },
@@ -10403,7 +10434,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "اسماء سمير محمود",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "asmaa.samir@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Mohammed Abdullah Anad"
   },
@@ -10426,7 +10457,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Muneam Saad Hameed"
   },
@@ -10449,7 +10480,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Rasool Mohammed Abd"
   },
@@ -10518,7 +10549,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Swlaf Haidar Ghazi"
   },
@@ -10566,7 +10597,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Zainab Raad Hanoon"
+    "agent_name": "Zainab Raad Hanoon",
+    "email": "zainab.raad@fib.iq"
   },
   {
     "id": "emp_643",
@@ -11622,7 +11654,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "محمد اكرم سليم",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mohammed.akram@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Huda Abdullah Mohammed"
   },
@@ -11693,7 +11725,8 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "nouraldeen.ali@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Rozh Mansoor Anwar"
+    "agent_name": "Rozh Mansoor Anwar",
+    "email": "rozh.mansoor@fib.iq"
   },
   {
     "id": "emp_698",
@@ -11927,7 +11960,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_710",
-    "name": "Hwshmnd Yaseen Saeed",
+    "name": "Hoshmand Yaseen Saeed",
     "employee_id": "710",
     "department": "Branch Management",
     "role": "مسؤول خدمة زبائن",
@@ -11936,7 +11969,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مسؤول خدمة زبائن",
     "role_type": "tl",
-    "nameEn": "Hwshmnd Yaseen Saeed",
+    "nameEn": "Hoshmand Yaseen Saeed",
     "nameAr": "هوشمند ياسين سعيد",
     "departmentEn": "Branch Management",
     "departmentAr": "ادارة الفروع",
@@ -11944,9 +11977,9 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Hwshmnd Yaseen Saeed"
+    "agent_name": "Hoshmand Yaseen Saeed"
   },
   {
     "id": "emp_711",
@@ -12226,7 +12259,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_723",
-    "name": "Rhmh Imad Hamad",
+    "name": "Rahma Imad Hamad",
     "employee_id": "723",
     "department": "Project Management",
     "role": "موظف ادارة مشاريع أقدم",
@@ -12235,7 +12268,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "موظف ادارة مشاريع أقدم",
     "role_type": "agent",
-    "nameEn": "Rhmh Imad Hamad",
+    "nameEn": "Rahma Imad Hamad",
     "nameAr": "رحمه عماد حمد",
     "departmentEn": "Project Management",
     "departmentAr": "ادارة المشاريع",
@@ -12245,7 +12278,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "wael.alqadi@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Rhmh Imad Hamad"
+    "agent_name": "Rahma Imad Hamad"
   },
   {
     "id": "emp_724",
@@ -12289,7 +12322,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "منى عبدالحسن جبر",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "muna.abdulhassan@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Zahraa Muneer Ghny"
   },
@@ -12312,7 +12345,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "منى عبدالحسن جبر",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "muna.abdulhassan@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Hussein Mndyl Hussein"
   },
@@ -12335,7 +12368,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "منى عبدالحسن جبر",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "muna.abdulhassan@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ammar Farooq Kadhim"
   },
@@ -12358,7 +12391,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "منى عبدالحسن جبر",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "muna.abdulhassan@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Zainab Mohsen Al-Bwswdh"
   },
@@ -12479,7 +12512,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
   },
   {
     "id": "emp_734",
-    "name": "Kwsrh T Faisal Sfr",
+    "name": "Kosrat Faisal Safar",
     "employee_id": "734",
     "department": "Branch Management",
     "role": "مسؤول خزنة",
@@ -12488,7 +12521,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مسؤول خزنة",
     "role_type": "tl",
-    "nameEn": "Kwsrh T Faisal Sfr",
+    "nameEn": "Kosrat Faisal Safar",
     "nameAr": "كوسره ت فيصل سفر",
     "departmentEn": "Branch Management",
     "departmentAr": "ادارة الفروع",
@@ -12496,13 +12529,13 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Kwsrh T Faisal Sfr"
+    "agent_name": "Kosrat Faisal Safar"
   },
   {
     "id": "emp_735",
-    "name": "Rebیn Ibrahim Rasool",
+    "name": "Rebin Ibrahim Rasool",
     "employee_id": "735",
     "department": "Information Technology",
     "role": "مهندس مركز عمليات الشبكات",
@@ -12511,7 +12544,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief": "Ali Mohammed Hassan Al-Ameli",
     "custom_position": "مهندس مركز عمليات الشبكات",
     "role_type": "agent",
-    "nameEn": "Rebیn Ibrahim Rasool",
+    "nameEn": "Rebin Ibrahim Rasool",
     "nameAr": "رێبین ابراهيم رسول",
     "departmentEn": "Information Technology",
     "departmentAr": "تقنية المعلومات",
@@ -12521,7 +12554,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "department_chief_ar": "علي محمد حسن العاملي",
     "manager_email": "abdulrahman.tahir@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Rebیn Ibrahim Rasool"
+    "agent_name": "Rebin Ibrahim Rasool"
   },
   {
     "id": "emp_736",
@@ -12565,7 +12598,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "اسماء سمير محمود",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "asmaa.samir@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Jamal Alaa Abdulrazzaq"
   },
@@ -12588,7 +12621,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي عباس مكي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "ali.abbas@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Ali Ghassan Adnan"
   },
@@ -12611,7 +12644,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "اسماء سمير محمود",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "asmaa.samir@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Nba Haidar Mahmoud"
   },
@@ -12703,9 +12736,10 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "علي محمد حسن العاملي",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "yousif.nizar@fib.iq",
+    "manager_email": "ali.al-ameli@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
-    "agent_name": "Yousif Nizar Tariq"
+    "agent_name": "Yousif Nizar Tariq",
+    "email": "yousif.nizar@fib.iq"
   },
   {
     "id": "emp_744",
@@ -12979,7 +13013,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "زينب رعد حنون",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "zainab.raad@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Moayad Jaafar Mohammed"
   },
@@ -13002,7 +13036,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "شهد كريم كامل",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "shahad.kareem@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Sadiq Haidar Hashim"
   },
@@ -13048,7 +13082,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "مصطفى خضر عباس",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "mustafa.khodr@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Dnya Ywarsh Zya"
   },
@@ -13071,7 +13105,7 @@ export const INITIAL_BANK_EMPLOYEES: DynamicEmployee[] = [
     "direct_manager_ar": "روژ منصور انور",
     "department_chief_en": "Ali Mohammed Hassan Al-Ameli",
     "department_chief_ar": "علي محمد حسن العاملي",
-    "manager_email": "nouraldeen.ali@fib.iq",
+    "manager_email": "rozh.mansoor@fib.iq",
     "chief_email": "ali.al-ameli@fib.iq",
     "agent_name": "Shh Ngh Abdullah Aziz"
   },

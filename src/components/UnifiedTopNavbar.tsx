@@ -49,7 +49,7 @@ export function UnifiedTopNavbar({
   const nameLower = (userProfile?.name || userProfile?.agent_name || "").toLowerCase().trim();
   const roleLower = (userProfile?.role || "").toLowerCase().trim();
 
-  const isAdmin = userProfile?.isAdmin === true || roleLower === "admin" || emailLower === "mohammed.dlshad0@gmail.com" || emailLower === "omar.ayad@fib.iq";
+  const isAdmin = userProfile?.isAdmin === true || roleLower === "admin" || emailLower === "mohammed.dlshad0@gmail.com" || emailLower === "omar.ayad@fib.iq" || emailLower === "omer.ayad@fib.iq";
   const isChief = roleLower === "chief" || emailLower === "ali.al-ameli@fib.iq";
   const isManager = isAdmin || isChief || roleLower === "manager" || emailLower === "jalal.burghol@agent.com" || emailLower === "jalal.burghol@fib.iq";
   const isTL = roleLower === "tl" || emailLower.includes("younis.kamal") || emailLower.includes("ankido.buya");
@@ -92,10 +92,13 @@ export function UnifiedTopNavbar({
     roleBadgeClass = "bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-300 dark:border-purple-700/60";
   }
 
-  // Display Name
-  const rawName = userProfile?.name || userProfile?.agent_name || (
-    isAdmin ? "Mohammed Dlshad" :
-    isManager ? "Jalal Burghol" :
+  // Display Name (localized when nameAr/nameEn available)
+  const rawName = (lang === "ar"
+    ? (userProfile?.nameAr || userProfile?.name || userProfile?.agent_name)
+    : (userProfile?.nameEn || userProfile?.name || userProfile?.agent_name)
+  ) || (
+    isAdmin ? "Omer Ayad" :
+    isManager ? "Department Manager" :
     isTL ? "Team Leader" :
     isTrainer ? "Mohammed Azad" :
     isBackOffice ? "Shireen Waisi" :

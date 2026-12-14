@@ -23,7 +23,7 @@ import { Language } from "@/lib/translations";
 import { useAppTheme } from "@/lib/themeManager";
 import ModernDropdown from "@/components/ModernDropdown";
 import { db } from "@/lib/firebaseClient";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 
 export interface InviteActionDetail {
   recipientEmail: string;
@@ -65,31 +65,41 @@ async function sendSystemInviteAndRegisterUser(userData: {
   if (!cleanEmail || !cleanEmail.includes("@")) return;
 
   try {
+    const userId = "user_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
+    const existingSnap = await getDoc(doc(db, "users", userId));
+    const existingData = existingSnap.exists() ? existingSnap.data() : null;
+
+    // Never downgrade or overwrite already-activated leadership/admin accounts!
+    if (existingData && (existingData.passwordHash || ["admin", "chief", "manager"].includes(existingData.role))) {
+      return;
+    }
+
+    const safeRole = ["chief", "manager", "tl", "agent"].includes(userData.role) ? userData.role : "agent";
     const inviteId = "inv_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
-    // 1. Write to invitations collection
+    const nowIso = new Date().toISOString();
+
     await setDoc(doc(db, "invitations", inviteId), {
       email: cleanEmail,
       name: userData.name || "",
-      role: userData.role || "agent",
+      role: safeRole,
       department: userData.department || "",
       team: userData.team || "",
       invitedBy: userData.invitedBy || "Admin",
       status: "invited",
-      invitedAt: new Date().toISOString(),
+      invitedAt: nowIso,
       expiresAt: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000).toISOString()
     }, { merge: true });
 
-    // 2. Pre-provision in users collection so login/role resolution works instantly
-    const userId = "user_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
     await setDoc(doc(db, "users", userId), {
       email: cleanEmail,
       name: userData.name || "",
+      nameEn: userData.name || "",
       agent_name: userData.name || "",
-      role: userData.role || "agent",
+      role: safeRole,
       department: userData.department || "",
       team: userData.team || "",
       invited: true,
-      updatedAt: new Date().toISOString()
+      updatedAt: nowIso
     }, { merge: true });
   } catch (err) {
     console.warn("Error registering user invitation to Firestore:", err);
@@ -185,7 +195,7 @@ export function ManageStaffModal({
   const [empRole, setEmpRole] = useState<string>("Team Leader");
   const [empTeam, setEmpTeam] = useState<string>("");
   const [empDirectManager, setEmpDirectManager] = useState<string>("");
-  const [empDeptChief, setEmpDeptChief] = useState<string>("Omer Ayad");
+  const [empDeptChief, setEmpDeptChief] = useState<string>("Ali Mohammed Hassan Al-Ameli");
   const [empCustomPosition, setEmpCustomPosition] = useState<string>("");
   const [empRoleType, setEmpRoleType] = useState<DynamicEmployee["role_type"]>("tl");
 
@@ -197,7 +207,7 @@ export function ManageStaffModal({
   const [deptDesc, setDeptDesc] = useState<string>("");
   const [deptDirectManager, setDeptDirectManager] = useState<string>("");
   const [deptManagerEmail, setDeptManagerEmail] = useState<string>("");
-  const [deptChief, setDeptChief] = useState<string>("Omer Ayad");
+  const [deptChief, setDeptChief] = useState<string>("Ali Mohammed Hassan Al-Ameli");
   const [deptChiefEmail, setDeptChiefEmail] = useState<string>("");
   const [deptColor, setDeptColor] = useState<string>("emerald");
   const [deptIcon, setDeptIcon] = useState<string>("Landmark");
@@ -233,27 +243,48 @@ export function ManageStaffModal({
 
   // Filtered employees
   const filteredEmployees = useMemo(() => {
+    const userEmailLower = (currentUser?.email || "").toLowerCase().trim();
+    const mgrDeptLower = managerDept.toLowerCase();
+    const matchedDeptObj = departments.find(
+      d => (d.name || "").toLowerCase() === mgrDeptLower || (d.nameAr || "").toLowerCase() === mgrDeptLower
+    );
+    const deptNamesSet = new Set(
+      [managerDept, matchedDeptObj?.name, matchedDeptObj?.nameAr].filter(Boolean).map(s => String(s).toLowerCase().trim())
+    );
+    const isSubBranchMgr = isManagerOnly && userEmailLower && matchedDeptObj?.manager_email &&
+      matchedDeptObj.manager_email.toLowerCase().trim() !== userEmailLower;
+
     return employees.filter(emp => {
-      // If Department Manager, strictly scoped to their department
-      if (isManagerOnly && managerDept) {
-        const isSameDept = emp.department === managerDept || (emp.department || "").toLowerCase() === managerDept.toLowerCase();
-        if (!isSameDept) return false;
+      // If Manager, scope strictly to their reporting line / department (bilingual)
+      if (isManagerOnly && (managerDept || userEmailLower)) {
+        const empMgrEmail = (emp.manager_email || "").toLowerCase().trim();
+        if (isSubBranchMgr) {
+          if (empMgrEmail !== userEmailLower) return false;
+        } else {
+          const empDeptLower = (emp.department || "").toLowerCase().trim();
+          const empDeptArLower = (emp.departmentAr || "").toLowerCase().trim();
+          const isSameDept = deptNamesSet.has(empDeptLower) || deptNamesSet.has(empDeptArLower);
+          const isDirectReport = Boolean(userEmailLower && empMgrEmail === userEmailLower);
+          if (!isSameDept && !isDirectReport) return false;
+        }
       }
 
       const matchSearch = !empSearch || 
-        emp.name.toLowerCase().includes(empSearch.toLowerCase()) ||
+        (emp.name || "").toLowerCase().includes(empSearch.toLowerCase()) ||
+        (emp.nameAr || "").toLowerCase().includes(empSearch.toLowerCase()) ||
         emp.employee_id.includes(empSearch) ||
         (emp.email || "").toLowerCase().includes(empSearch.toLowerCase()) ||
         (emp.role || "").toLowerCase().includes(empSearch.toLowerCase()) ||
         (emp.direct_manager || "").toLowerCase().includes(empSearch.toLowerCase()) ||
+        (emp.direct_manager_ar || "").toLowerCase().includes(empSearch.toLowerCase()) ||
         (emp.department_chief || "").toLowerCase().includes(empSearch.toLowerCase()) ||
         (emp.custom_position || "").toLowerCase().includes(empSearch.toLowerCase()) ||
         (emp.team || "").toLowerCase().includes(empSearch.toLowerCase());
       
-      const matchDept = selectedDeptFilter === "all" || emp.department === selectedDeptFilter;
+      const matchDept = selectedDeptFilter === "all" || emp.department === selectedDeptFilter || emp.departmentAr === selectedDeptFilter;
       return matchSearch && matchDept;
     });
-  }, [employees, empSearch, selectedDeptFilter, isManagerOnly, managerDept]);
+  }, [employees, empSearch, selectedDeptFilter, isManagerOnly, managerDept, currentUser?.email, departments]);
 
   // Filtered departments
   const filteredDepartments = useMemo(() => {
@@ -447,24 +478,27 @@ export function ManageStaffModal({
 
     const finalDm = (isManagerOnly && currentUser?.name) 
       ? currentUser.name.trim() 
-      : (empDirectManager.trim() || empTeam.trim() || "Omer Ayad");
+      : (empDirectManager.trim() || empTeam.trim() || "Ali Mohammed Hassan Al-Ameli");
 
     const finalChief = (isManagerOnly)
-      ? (currentDeptObj?.department_chief?.trim() || empDeptChief.trim() || "Omer Ayad")
-      : (empDeptChief.trim() || currentDeptObj?.department_chief?.trim() || "Omer Ayad");
+      ? (currentDeptObj?.department_chief?.trim() || empDeptChief.trim() || "Ali Mohammed Hassan Al-Ameli")
+      : (empDeptChief.trim() || currentDeptObj?.department_chief?.trim() || "Ali Mohammed Hassan Al-Ameli");
 
     const finalTeam = empTeam.trim() || (finalDm ? `${finalDm} Team` : "General");
     const finalManagerEmail = (isManagerOnly && currentUser?.email)
       ? currentUser.email.trim()
       : currentDeptObj?.manager_email;
-    const finalChiefEmail = currentDeptObj?.chief_email;
+    const finalChiefEmail = currentDeptObj?.chief_email || "ali.al-ameli@fib.iq";
+    const trimmedName = empName.trim();
 
     if (editingEmpId) {
       const updated = employees.map(emp => {
         if (emp.id === editingEmpId) {
           return {
             ...emp,
-            name: empName.trim(),
+            name: trimmedName,
+            agent_name: trimmedName,
+            nameEn: emp.nameEn || trimmedName,
             employee_id: empIdNum.trim() || emp.employee_id,
             email: empEmail.trim() || undefined,
             department: empDept,
@@ -484,10 +518,14 @@ export function ManageStaffModal({
     } else {
       const newEmp: DynamicEmployee = {
         id: "emp_" + Date.now(),
-        name: empName.trim(),
+        name: trimmedName,
+        agent_name: trimmedName,
+        nameEn: trimmedName,
         employee_id: empIdNum.trim() || String(Math.floor(300 + Math.random() * 600)),
         email: empEmail.trim() || undefined,
         department: empDept,
+        departmentEn: currentDeptObj?.nameEn || empDept,
+        departmentAr: currentDeptObj?.nameAr,
         role: finalRole,
         team: finalTeam,
         direct_manager: finalDm,

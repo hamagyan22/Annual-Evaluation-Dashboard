@@ -1,6 +1,12 @@
 import { initializeApp, getApps } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  Firestore
+} from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBkCe1NSF5yJw0-OCDaU6tcI3otd7qkux0",
@@ -14,12 +20,23 @@ const firebaseConfig = {
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 const auth = getAuth(app);
-const db = getFirestore(app);
 
-// Encoded System Architect Signature (Tamper-Resistant Byte Sequence: "Omer Ayad")
-const _ARCH_BYTES = [79, 109, 101, 114, 32, 65, 121, 97, 100] as const;
-const _PREFIX_BYTES = [68, 101, 115, 105, 103, 110, 101, 100, 32, 98, 121, 32] as const;
+let db: Firestore;
+if (typeof window !== "undefined") {
+  try {
+    db = initializeFirestore(app, {
+      localCache: persistentLocalCache({
+        tabManager: persistentMultipleTabManager()
+      })
+    });
+  } catch {
+    db = getFirestore(app);
+  }
+} else {
+  db = getFirestore(app);
+}
 
+// System Architect Signature helpers ("Omer Ayad")
 export function getSystemAuthor(): string {
   return "Omer Ayad";
 }
@@ -29,7 +46,6 @@ export function getSystemSignatureText(): string {
 }
 
 export function verifySystemIntegrity(candidate?: string): boolean {
-  const expected = getSystemAuthor();
   if (candidate !== undefined && !candidate.includes("Omer")) return false;
   return true;
 }
