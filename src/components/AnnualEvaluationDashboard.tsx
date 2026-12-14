@@ -3075,30 +3075,9 @@ export default function AnnualEvaluationDashboard({
                                       </div>
                                     </div>
                                   </div>
-                                  <div className="flex items-center gap-1.5 shrink-0">
-                                    {m.role_type === "manager" ? (
-                                      <span className="text-[10px] px-2 py-0.5 rounded-md border font-extrabold flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
-                                        <ShieldCheck size={10} />
-                                        <span>{isAr ? "مدير" : "Manager"}</span>
-                                      </span>
-                                    ) : m.role_type === "tl" ? (
-                                      <span className="text-[10px] px-2 py-0.5 rounded-md border font-extrabold flex items-center gap-1 bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800">
-                                        <Star size={10} />
-                                        <span>{isAr ? "قائد فريق" : "Team Leader"}</span>
-                                      </span>
-                                    ) : m.role_type === "trainer" ? (
-                                      <span className="text-[10px] px-2 py-0.5 rounded-md border font-extrabold flex items-center gap-1 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800">
-                                        <Award size={10} />
-                                        <span>{isAr ? "مدرب" : "Trainer"}</span>
-                                      </span>
-                                    ) : m.role_type === "qa" ? (
-                                      <span className="text-[10px] px-2 py-0.5 rounded-md border font-extrabold flex items-center gap-1 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800">
-                                        <ShieldCheck size={10} />
-                                        <span>QA</span>
-                                      </span>
-                                    ) : null}
-                                    {isSelected && <Check size={14} className="text-[#1C6B53] dark:text-emerald-400" />}
-                                  </div>
+                                  {isSelected && (
+                                    <Check size={14} className="text-[#1C6B53] dark:text-emerald-400 shrink-0" />
+                                  )}
                                 </button>
                               );
                             })}
