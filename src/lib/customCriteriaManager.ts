@@ -249,7 +249,8 @@ export function loadStoredDepartments(): DynamicDepartment[] {
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed.filter(d => !deletedSet.has(d.id) && !deletedSet.has(d.name));
+      const filtered = parsed.filter(d => !deletedSet.has(d?.id) && !deletedSet.has(d?.name));
+      return filtered.length > 0 ? filtered : DEFAULT_DEPARTMENTS;
     }
     return DEFAULT_DEPARTMENTS;
   } catch (e) {
@@ -279,10 +280,11 @@ export function loadStoredEmployees(): DynamicEmployee[] {
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed.filter(e => 
-        !deletedSet.has(e.id.toLowerCase().trim()) && 
-        !deletedSet.has(e.name.toLowerCase().trim())
+      const filtered = parsed.filter(e =>
+        !deletedSet.has(String(e?.id || "").toLowerCase().trim()) &&
+        !deletedSet.has(String(e?.name || "").toLowerCase().trim())
       );
+      return filtered.length > 0 ? filtered : DEFAULT_EMPLOYEES;
     }
     return DEFAULT_EMPLOYEES;
   } catch (e) {

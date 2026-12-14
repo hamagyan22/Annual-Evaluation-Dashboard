@@ -681,9 +681,9 @@ export default function AnnualEvaluationDashboard({
     }
   }, [userProfile?.photo_url]);
   const [dynamicCriteria, setDynamicCriteria] = useState<DynamicCriterion[]>([]);
-  const [dynamicSections, setDynamicSections] = useState<DynamicSection[]>([]);
-  const [dynamicDepartments, setDynamicDepartments] = useState<DynamicDepartment[]>([]);
-  const [dynamicEmployees, setDynamicEmployees] = useState<DynamicEmployee[]>([]);
+  const [dynamicSections, setDynamicSections] = useState<DynamicSection[]>(DEFAULT_SECTIONS);
+  const [dynamicDepartments, setDynamicDepartments] = useState<DynamicDepartment[]>(DEFAULT_DEPARTMENTS);
+  const [dynamicEmployees, setDynamicEmployees] = useState<DynamicEmployee[]>(DEFAULT_EMPLOYEES);
   const [deletedEmployeeNames, setDeletedEmployeeNames] = useState<string[]>([]);
   const [deletedDepartmentIds, setDeletedDepartmentIds] = useState<string[]>([]);
   const [deletedCriteriaIds, setDeletedCriteriaIds] = useState<string[]>([]);
@@ -719,11 +719,17 @@ export default function AnnualEvaluationDashboard({
     });
     setDynamicSections(upgradedInitialSecs);
     saveStoredSections(upgradedInitialSecs);
-    setDynamicDepartments(loadStoredDepartments());
-    setDynamicEmployees(loadStoredEmployees());
-    setDeletedEmployeeNames(loadStoredDeletedEmployees());
+    const loadedDeleted = loadStoredDeletedEmployees();
+    if (loadedDeleted.length >= DEFAULT_EMPLOYEES.length) {
+      saveStoredDeletedEmployees([]);
+      setDeletedEmployeeNames([]);
+    } else {
+      setDeletedEmployeeNames(loadedDeleted);
+    }
     setDeletedDepartmentIds(loadStoredDeletedDepartments());
     setDeletedCriteriaIds(loadStoredDeletedCriteria());
+    setDynamicDepartments(loadStoredDepartments());
+    setDynamicEmployees(loadStoredEmployees());
   }, []);
 
   // Live real-time synchronization with Firestore config document (read-only fallback on missing/empty, never overwrites Firestore with empty!)
@@ -740,25 +746,23 @@ export default function AnnualEvaluationDashboard({
 
         if (Array.isArray(data.departments) && data.departments.length > 0) {
           setDynamicDepartments(data.departments);
-          if (isFreshUpdate) saveStoredDepartments(data.departments);
         } else {
           setDynamicDepartments(DEFAULT_DEPARTMENTS);
         }
 
         if (Array.isArray(data.employees) && data.employees.length > 0) {
           setDynamicEmployees(data.employees);
-          if (isFreshUpdate) saveStoredEmployees(data.employees);
         } else {
           setDynamicEmployees(DEFAULT_EMPLOYEES);
         }
 
         if (Array.isArray(data.criteria)) {
           setDynamicCriteria(data.criteria);
-          if (isFreshUpdate) saveStoredCriteria(data.criteria);
         }
 
+        let upgradedSecs: DynamicSection[] | null = null;
         if (Array.isArray(data.sections) && data.sections.length > 0) {
-          const upgradedSecs = data.sections.map((s: DynamicSection) => {
+          upgradedSecs = data.sections.map((s: DynamicSection) => {
             if (s.id === "kpi") {
               return {
                 ...s,
@@ -778,22 +782,31 @@ export default function AnnualEvaluationDashboard({
             return s;
           });
           setDynamicSections(upgradedSecs);
-          if (isFreshUpdate) saveStoredSections(upgradedSecs);
         } else {
           setDynamicSections(DEFAULT_SECTIONS);
         }
 
         if (Array.isArray(data.deletedEmployeeNames)) {
           setDeletedEmployeeNames(data.deletedEmployeeNames);
-          if (isFreshUpdate) saveStoredDeletedEmployees(data.deletedEmployeeNames);
         }
         if (Array.isArray(data.deletedDepartmentIds)) {
           setDeletedDepartmentIds(data.deletedDepartmentIds);
-          if (isFreshUpdate) saveStoredDeletedDepartments(data.deletedDepartmentIds);
         }
         if (Array.isArray(data.deletedCriteriaIds)) {
           setDeletedCriteriaIds(data.deletedCriteriaIds);
-          if (isFreshUpdate) saveStoredDeletedCriteria(data.deletedCriteriaIds);
+        }
+
+        // Defer large localStorage serialization off the main paint frame
+        if (isFreshUpdate) {
+          setTimeout(() => {
+            if (Array.isArray(data.departments) && data.departments.length > 0) saveStoredDepartments(data.departments);
+            if (Array.isArray(data.employees) && data.employees.length > 0) saveStoredEmployees(data.employees);
+            if (Array.isArray(data.criteria)) saveStoredCriteria(data.criteria);
+            if (upgradedSecs) saveStoredSections(upgradedSecs);
+            if (Array.isArray(data.deletedEmployeeNames)) saveStoredDeletedEmployees(data.deletedEmployeeNames);
+            if (Array.isArray(data.deletedDepartmentIds)) saveStoredDeletedDepartments(data.deletedDepartmentIds);
+            if (Array.isArray(data.deletedCriteriaIds)) saveStoredDeletedCriteria(data.deletedCriteriaIds);
+          }, 0);
         }
       } else {
         setDynamicDepartments(DEFAULT_DEPARTMENTS);
@@ -1304,6 +1317,11 @@ export default function AnnualEvaluationDashboard({
           department_chief_ar: de.department_chief_ar || de.department_chief || "",
           chief_email: de.chief_email || "",
           custom_position: de.custom_position || "",
+          _searchBlob: [
+            de.name, de.nameEn, de.nameAr, de.employee_id,
+            de.team, de.department, de.departmentEn, de.departmentAr,
+            de.role, de.roleEn, de.roleAr, de.custom_position
+          ].filter(Boolean).join(" ").toLowerCase(),
           is_active: true,
           is_deleted: false,
         });
@@ -1453,6 +1471,7 @@ export default function AnnualEvaluationDashboard({
 
   // Detect direct subordinates under the current user (Strict Direct-Manager Hierarchy)
   const mySubordinates = useMemo(() => {
+    if (isAdmin) return [];
     if (!currentUserNameNorm && !emailLower) return [];
     const uNames = [userProfile?.name, userProfile?.nameEn, userProfile?.nameAr, userProfile?.agent_name].filter(Boolean);
 
@@ -1503,7 +1522,7 @@ export default function AnnualEvaluationDashboard({
 
       return false;
     });
-  }, [effectiveAllMembers, currentUserNameNorm, emailLower, userManagedDepts, isDeptManager, userProfile?.name, userProfile?.nameEn, userProfile?.nameAr, userProfile?.agent_name]);
+  }, [isAdmin, effectiveAllMembers, currentUserNameNorm, emailLower, userManagedDepts, isDeptManager, userProfile?.name, userProfile?.nameEn, userProfile?.nameAr, userProfile?.agent_name]);
 
   const hasSubordinates = mySubordinates.length > 0;
   const isDirectManager = hasSubordinates || isManager || isDeptManager || isAdmin;
@@ -1616,32 +1635,31 @@ export default function AnnualEvaluationDashboard({
     return [];
   }, [isAdmin, isDeptChief, userChiefDepts, hasSubordinates, effectiveAllMembers, mySubordinates, emailLower, userProfile?.name, userProfile?.nameEn, userProfile?.nameAr]);
 
-  // Filtered members list (uses deferred search term for smooth typing across 552 staff)
+  // Precompute current user's member ID once instead of running name matching inside O(N log N) sort
+  const currentUserMemberId = useMemo(() => {
+    if (isAdmin && !emailLower) return null;
+    const selfM = effectiveAllMembers.find(m => isMemberCurrentUser(m));
+    return selfM?.id || null;
+  }, [effectiveAllMembers, emailLower, currentUserNameNorm, userProfile?.name, userProfile?.nameEn, userProfile?.nameAr, userProfile?.agent_name, isAdmin]);
+
+  // Filtered members list (uses precomputed _searchBlob + Collator for instant typing across 552 staff)
   const filteredMembers = useMemo(() => {
     let list = allowedMembersForUser.filter(m => 
       isMemberActiveInPeriod(m, "YEAR - AVG", String(selectedYear))
     );
 
+    const collator = new Intl.Collator(isAr ? "ar" : "en");
     const searchQ = deferredSearchTerm.trim();
     if (searchQ) {
-      const term = normalizeAgentName(searchQ);
       const rawLower = searchQ.toLowerCase();
-      return list.filter(m => 
-        normalizeAgentName(m.agent_name || m.name || "").includes(term) ||
-        normalizeAgentName(m.nameEn || "").includes(term) ||
-        normalizeAgentName(m.nameAr || "").includes(term) ||
-        (m.nameAr || "").toLowerCase().includes(rawLower) ||
-        (m.employee_id || "").includes(term) ||
-        (m.team || "").toLowerCase().includes(term) ||
-        (m.department || "").toLowerCase().includes(term) ||
-        (m.departmentAr || "").toLowerCase().includes(rawLower) ||
-        (m.role || "").toLowerCase().includes(rawLower) ||
-        (m.roleAr || "").toLowerCase().includes(rawLower) ||
-        (m.custom_position || "").toLowerCase().includes(rawLower)
-      ).sort((a, b) => {
+      const term = normalizeAgentName(searchQ);
+      return list.filter(m => {
+        const blob = m._searchBlob || "";
+        return blob.includes(rawLower) || Boolean(term && term !== rawLower && blob.includes(term));
+      }).sort((a, b) => {
         const nameA = isAr ? (a.nameAr || a.name || "") : (a.nameEn || a.name || "");
         const nameB = isAr ? (b.nameAr || b.name || "") : (b.nameEn || b.name || "");
-        return nameA.localeCompare(nameB, isAr ? "ar" : "en");
+        return collator.compare(nameA, nameB);
       });
     }
 
@@ -1659,17 +1677,17 @@ export default function AnnualEvaluationDashboard({
     }
 
     return list.sort((a, b) => {
-      const aSelf = isMemberCurrentUser(a);
-      const bSelf = isMemberCurrentUser(b);
+      const aSelf = Boolean(currentUserMemberId && a.id === currentUserMemberId);
+      const bSelf = Boolean(currentUserMemberId && b.id === currentUserMemberId);
       if (aSelf && !bSelf) return -1;
       if (bSelf && !aSelf) return 1;
       if (a.role_type === "tl" && b.role_type !== "tl") return -1;
       if (b.role_type === "tl" && a.role_type !== "tl") return 1;
       const nameA = isAr ? (a.nameAr || a.name || "") : (a.nameEn || a.name || "");
       const nameB = isAr ? (b.nameAr || b.name || "") : (b.nameEn || b.name || "");
-      return nameA.localeCompare(nameB, isAr ? "ar" : "en");
+      return collator.compare(nameA, nameB);
     });
-  }, [allowedMembersForUser, deferredSearchTerm, teamTabFilter, isAdmin, selectedYear, isAr, emailLower, userProfile?.name]);
+  }, [allowedMembersForUser, deferredSearchTerm, teamTabFilter, isAdmin, selectedYear, isAr, currentUserMemberId]);
 
   // Progressive list render limit for instant dropdown opening even for Admin (552 staff)
   const visibleDropdownMembers = useMemo(() => {

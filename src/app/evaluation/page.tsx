@@ -89,51 +89,53 @@ export default function StandaloneEvaluationPage() {
     let isMounted = true;
 
     const init = async () => {
-      const storedSession = localStorage.getItem("fib_eval_user_session");
-      if (storedSession) {
-        try {
-          const parsed = JSON.parse(storedSession);
-          const cleanEmail = (parsed?.email || "").toLowerCase().trim();
-          const expiresAt = Number(parsed?.expiresAt || 0);
-          const sessionProof = parsed?.sessionProof || "";
+      try {
+        const storedSession = localStorage.getItem("fib_eval_user_session");
+        if (storedSession) {
+          try {
+            const parsed = JSON.parse(storedSession);
+            const cleanEmail = (parsed?.email || "").toLowerCase().trim();
+            const expiresAt = Number(parsed?.expiresAt || 0);
+            const sessionProof = parsed?.sessionProof || "";
 
-          if (cleanEmail && sessionProof && expiresAt > Date.now()) {
-            const docId = "user_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
-            const userSnap = await Promise.race([
-              getDoc(doc(db, "users", docId)),
-              new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000))
-            ]);
-            if (userSnap && userSnap.exists()) {
-              const userData = userSnap.data();
-              if (userData.passwordHash) {
-                const expectedProof = await computeSessionProof(cleanEmail, userData.passwordHash, expiresAt);
-                if (expectedProof === sessionProof) {
-                  if (isMounted) {
-                    setCurrentUser(buildProfileFromUserData(cleanEmail, userData));
-                    setPageLoading(false);
+            if (cleanEmail && sessionProof && expiresAt > Date.now()) {
+              const docId = "user_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
+              const userSnap = await Promise.race([
+                getDoc(doc(db, "users", docId)),
+                new Promise<null>((resolve) => setTimeout(() => resolve(null), 5000))
+              ]);
+              if (userSnap && userSnap.exists()) {
+                const userData = userSnap.data();
+                if (userData.passwordHash) {
+                  const expectedProof = await computeSessionProof(cleanEmail, userData.passwordHash, expiresAt);
+                  if (expectedProof === sessionProof) {
+                    if (isMounted) {
+                      setCurrentUser(buildProfileFromUserData(cleanEmail, userData));
+                    }
+                    return;
                   }
-                  return;
                 }
               }
             }
+          } catch {
+            // Invalid or tampered session
           }
-        } catch {
-          // Invalid or tampered session
+          localStorage.removeItem("fib_eval_user_session");
         }
-        localStorage.removeItem("fib_eval_user_session");
-      }
 
-      // Inspect URL parameters for ?invite= or ?email=
-      const params = new URLSearchParams(window.location.search);
-      const inviteParam = params.get("invite") || params.get("email");
+        // Inspect URL parameters for ?invite= or ?email=
+        const params = new URLSearchParams(window.location.search);
+        const inviteParam = params.get("invite") || params.get("email");
 
-      if (inviteParam) {
-        const cleanEmail = inviteParam.toLowerCase().trim();
-        setEmailInput(cleanEmail);
-        await inspectEmailStatus(cleanEmail);
-      } else if (isMounted) {
-        setIsInviteMode(false);
-        setPageLoading(false);
+        if (inviteParam) {
+          const cleanEmail = inviteParam.toLowerCase().trim();
+          setEmailInput(cleanEmail);
+          await inspectEmailStatus(cleanEmail);
+        } else if (isMounted) {
+          setIsInviteMode(false);
+        }
+      } finally {
+        if (isMounted) setPageLoading(false);
       }
     };
 

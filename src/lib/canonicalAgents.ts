@@ -127,6 +127,10 @@ const EXACT_ALIASES: Record<string, string> = {
 // Normalized lookup map by lowercase stripped name
 const CANONICAL_MAP: Map<string, CompanyEmployee> = new Map();
 const CANONICAL_NAME_SET: Set<string> = new Set();
+const FIRST_TWO_TOKENS_MAP: Map<string, string> = new Map();
+const SINGLE_TOKEN_MAP: Map<string, string> = new Map();
+const LOWER_RAW_MAP: Map<string, string> = new Map();
+const CANONICAL_RESULT_CACHE: Map<string, string> = new Map();
 
 DEFAULT_COMPANY_EMPLOYEES.forEach(emp => {
   const name = emp.agent_name || emp.name || "";
@@ -134,6 +138,16 @@ DEFAULT_COMPANY_EMPLOYEES.forEach(emp => {
   if (norm) {
     CANONICAL_MAP.set(norm, { ...emp, agent_name: name });
     CANONICAL_NAME_SET.add(name);
+    LOWER_RAW_MAP.set(name.trim().toLowerCase(), name);
+    const tok = norm.split(" ").filter(Boolean);
+    if (tok.length >= 2) {
+      const firstTwo = `${tok[0]} ${tok[1]}`;
+      if (!FIRST_TWO_TOKENS_MAP.has(firstTwo)) {
+        FIRST_TWO_TOKENS_MAP.set(firstTwo, name);
+      }
+    } else if (tok.length === 1 && !SINGLE_TOKEN_MAP.has(tok[0])) {
+      SINGLE_TOKEN_MAP.set(tok[0], name);
+    }
   }
 });
 
@@ -156,51 +170,40 @@ function cleanStr(s: string): string {
 
 /**
  * Returns the official canonical agent name (e.g. "Amar Hussein Salih")
- * or the cleaned original name if not matched.
+ * or the cleaned original name if not matched, in strict O(1) time.
  */
 export function getCanonicalAgentName(rawName: string): string {
   if (!rawName) return "";
+  const cached = CANONICAL_RESULT_CACHE.get(rawName);
+  if (cached !== undefined) return cached;
+
   const cleaned = cleanStr(rawName);
   if (!cleaned) return "";
 
-  // 1. Direct match in dictionary
+  let resolved = "";
   const direct = CANONICAL_MAP.get(cleaned);
-  if (direct) return direct.agent_name;
-
-  // 2. Token-based matching (e.g., first and second word matching)
-  const tokens = cleaned.split(" ").filter(Boolean);
-  if (tokens.length >= 2) {
-    const firstTwo = `${tokens[0]} ${tokens[1]}`;
-    const tokenMatch = CANONICAL_MAP.get(firstTwo);
-    if (tokenMatch) return tokenMatch.agent_name;
-
-    // Check if tokens start with any roster employee's first tokens
-    for (const emp of DEFAULT_COMPANY_EMPLOYEES) {
-      const empName = emp.agent_name || emp.name || "";
-      const empTokens = cleanStr(empName).split(" ").filter(Boolean);
-      if (empTokens.length >= 2 && empTokens[0] === tokens[0] && empTokens[1] === tokens[1]) {
-        return empName;
-      }
+  if (direct) {
+    resolved = direct.agent_name;
+  } else {
+    const tokens = cleaned.split(" ").filter(Boolean);
+    if (tokens.length >= 2) {
+      const firstTwo = `${tokens[0]} ${tokens[1]}`;
+      const tokenMatch = CANONICAL_MAP.get(firstTwo);
+      resolved = tokenMatch?.agent_name || FIRST_TWO_TOKENS_MAP.get(firstTwo) || "";
+    } else if (tokens.length === 1) {
+      resolved = SINGLE_TOKEN_MAP.get(tokens[0]) || "";
     }
-  } else if (tokens.length === 1) {
-    // Single-word names like "Sawen"
-    for (const emp of DEFAULT_COMPANY_EMPLOYEES) {
-      const empName = emp.agent_name || emp.name || "";
-      const empClean = cleanStr(empName);
-      if (empClean === tokens[0]) return empName;
+
+    if (!resolved) {
+      resolved = LOWER_RAW_MAP.get(rawName.trim().toLowerCase()) || rawName.trim();
     }
   }
 
-  // 3. Fallback: check if rawName matches any canonical name ignoring case
-  const lowerRaw = rawName.trim().toLowerCase();
-  for (const emp of DEFAULT_COMPANY_EMPLOYEES) {
-    const empName = emp.agent_name || emp.name || "";
-    if (empName.toLowerCase() === lowerRaw) {
-      return empName;
-    }
+  if (CANONICAL_RESULT_CACHE.size > 3000) {
+    CANONICAL_RESULT_CACHE.clear();
   }
-
-  return rawName.trim();
+  CANONICAL_RESULT_CACHE.set(rawName, resolved);
+  return resolved;
 }
 
 /**
@@ -208,7 +211,7 @@ export function getCanonicalAgentName(rawName: string): string {
  */
 export function getCanonicalAgent(rawName: string): CompanyEmployee | null {
   const canonicalName = getCanonicalAgentName(rawName);
-  const found = DEFAULT_COMPANY_EMPLOYEES.find(e => (e.agent_name || e.name) === canonicalName) || null;
+  const found = CANONICAL_MAP.get(cleanStr(canonicalName)) || null;
   if (found) {
     return { ...found, agent_name: found.agent_name || found.name || "" };
   }
