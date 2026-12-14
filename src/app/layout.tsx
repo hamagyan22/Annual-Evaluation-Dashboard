@@ -60,7 +60,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('app_color_theme');if(!t){t='emerald';localStorage.setItem('app_color_theme','emerald');}document.documentElement.setAttribute('data-theme',t);var m=localStorage.getItem('theme');if(m==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('app_color_theme');if(!t){t='emerald';localStorage.setItem('app_color_theme','emerald');}document.documentElement.setAttribute('data-theme',t);var m=localStorage.getItem('theme');if(m==='dark'){document.documentElement.classList.add('dark');}}catch(e){}function recoverChunk(e){try{var msg=(e&&e.message)||(e&&e.reason&&e.reason.message)||'';var src=(e&&e.target&&e.target.src)||'';if((msg.indexOf('ChunkLoadError')!==-1||msg.indexOf('Loading chunk')!==-1||src.indexOf('/_next/static/chunks/')!==-1)&&!sessionStorage.getItem('fib_chunk_reloaded')){sessionStorage.setItem('fib_chunk_reloaded','1');window.location.reload();}}catch(_){}}window.addEventListener('error',recoverChunk,true);window.addEventListener('unhandledrejection',recoverChunk);})();`,
           }}
         />
       </head>

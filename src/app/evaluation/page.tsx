@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import dynamic from "next/dynamic";
 import { 
   Lock, Mail, Building2, Sparkles, KeyRound, 
   LogIn, Check, Eye, EyeOff, AlertCircle, CheckCircle2
@@ -16,19 +15,7 @@ import {
   recordFailedLogin,
   clearLoginRateLimit
 } from "@/lib/authSecurity";
-
-const AnnualEvaluationDashboard = dynamic(
-  () => import("@/components/AnnualEvaluationDashboard"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F9F8F4] dark:bg-gray-950 text-gray-800 dark:text-gray-200">
-        <div className="w-10 h-10 border-3 border-[#10664F] border-t-transparent rounded-full animate-spin mb-3"></div>
-        <p className="text-xs font-bold text-gray-500 dark:text-gray-400">Loading Annual Performance Review...</p>
-      </div>
-    ),
-  }
-);
+import AnnualEvaluationDashboard from "@/components/AnnualEvaluationDashboard";
 
 export interface EvaluatorProfile {
   name: string;
@@ -112,8 +99,11 @@ export default function StandaloneEvaluationPage() {
 
           if (cleanEmail && sessionProof && expiresAt > Date.now()) {
             const docId = "user_" + cleanEmail.replace(/[^a-z0-9]/gi, "_");
-            const userSnap = await getDoc(doc(db, "users", docId));
-            if (userSnap.exists()) {
+            const userSnap = await Promise.race([
+              getDoc(doc(db, "users", docId)),
+              new Promise<null>((resolve) => setTimeout(() => resolve(null), 8000))
+            ]);
+            if (userSnap && userSnap.exists()) {
               const userData = userSnap.data();
               if (userData.passwordHash) {
                 const expectedProof = await computeSessionProof(cleanEmail, userData.passwordHash, expiresAt);
@@ -458,7 +448,7 @@ export default function StandaloneEvaluationPage() {
   if (pageLoading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F9F8F4] dark:bg-gray-950 text-gray-800 dark:text-gray-200">
-        <div className="w-10 h-10 border-3 border-[#10664F] border-t-transparent rounded-full animate-spin mb-3"></div>
+        <div className="w-10 h-10 border-4 border-[#10664F] border-t-transparent rounded-full animate-spin mb-3"></div>
         <p className="text-xs font-bold text-gray-500 dark:text-gray-400">Verifying session & access...</p>
       </div>
     );
