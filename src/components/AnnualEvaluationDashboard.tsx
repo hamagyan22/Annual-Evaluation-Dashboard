@@ -4616,30 +4616,30 @@ export default function AnnualEvaluationDashboard({
                 </div>
 
                 <form onSubmit={handleUpdatePassword} className="space-y-3">
-                  <div className="relative rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 focus-within:ring-2 focus-within:ring-[#10664F] shadow-2xs transition">
+                  <div className="relative overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 focus-within:ring-2 focus-within:ring-[#10664F] shadow-2xs transition">
                     <input
                       type={showNewPassword ? "text" : "password"}
                       value={newPasswordInput}
                       onChange={(e) => setNewPasswordInput(e.target.value)}
                       placeholder={isAr ? "كلمة المرور الجديدة (6 خانات فأكثر)" : "New password (min 6 chars)"}
-                      className="w-full text-xs font-semibold px-3.5 py-2.5 bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none"
+                      className="w-full rounded-xl text-xs font-semibold px-3.5 py-2.5 bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setShowNewPassword(!showNewPassword)}
-                      className={`absolute top-2.5 ${isAr ? 'left-3' : 'right-3'} text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 cursor-pointer`}
+                      className={`absolute z-10 top-2.5 ${isAr ? 'left-3' : 'right-3'} text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 p-0.5 cursor-pointer`}
                     >
                       <Eye size={14} />
                     </button>
                   </div>
 
-                  <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 focus-within:ring-2 focus-within:ring-[#10664F] shadow-2xs transition">
+                  <div className="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800/80 focus-within:ring-2 focus-within:ring-[#10664F] shadow-2xs transition">
                     <input
                       type={showNewPassword ? "text" : "password"}
                       value={confirmPasswordInput}
                       onChange={(e) => setConfirmPasswordInput(e.target.value)}
                       placeholder={isAr ? "تأكيد كلمة المرور الجديدة" : "Confirm new password"}
-                      className="w-full text-xs font-semibold px-3.5 py-2.5 bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none"
+                      className="w-full rounded-xl text-xs font-semibold px-3.5 py-2.5 bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none"
                     />
                   </div>
 

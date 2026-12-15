@@ -592,8 +592,8 @@ export default function StandaloneEvaluationPage() {
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">
                   {isAr ? "البريد الإلكتروني الرسمي" : "Official Email Address"}
                 </label>
-                <div className="relative rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/60 transition-all focus-within:bg-white dark:focus-within:bg-gray-800 focus-within:border-[#10664F] focus-within:ring-4 focus-within:ring-[#10664F]/10 shadow-2xs">
-                  <Mail size={16} className={`absolute ${isAr ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2 text-gray-400`} />
+                <div className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/60 transition-all focus-within:bg-white dark:focus-within:bg-gray-800 focus-within:border-[#10664F] focus-within:ring-4 focus-within:ring-[#10664F]/10 shadow-2xs">
+                  <Mail size={16} className={`absolute z-10 pointer-events-none ${isAr ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2 text-gray-400`} />
                   <input
                     type="email"
                     required
@@ -601,7 +601,7 @@ export default function StandaloneEvaluationPage() {
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
                     placeholder="user@fib.iq"
-                    className={`w-full h-12 ${isAr ? "pr-10 pl-3.5" : "pl-10 pr-3.5"} text-xs bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none font-semibold ${isInviteMode && detectedInvite ? 'opacity-85 cursor-not-allowed' : ''}`}
+                    className={`w-full h-12 rounded-2xl ${isAr ? "pr-10 pl-3.5" : "pl-10 pr-3.5"} text-xs bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none font-semibold ${isInviteMode && detectedInvite ? 'opacity-85 cursor-not-allowed' : ''}`}
                   />
                 </div>
               </div>
@@ -613,20 +613,20 @@ export default function StandaloneEvaluationPage() {
                     ? (isAr ? "إنشاء كلمة مرور جديدة (6 خانات فأكثر)" : "Create New Password (min 6 chars)")
                     : (isAr ? "كلمة المرور" : "Password")}
                 </label>
-                <div className="relative rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/60 transition-all focus-within:bg-white dark:focus-within:bg-gray-800 focus-within:border-[#10664F] focus-within:ring-4 focus-within:ring-[#10664F]/10 shadow-2xs">
-                  <Lock size={16} className={`absolute ${isAr ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2 text-gray-400`} />
+                <div className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/60 transition-all focus-within:bg-white dark:focus-within:bg-gray-800 focus-within:border-[#10664F] focus-within:ring-4 focus-within:ring-[#10664F]/10 shadow-2xs">
+                  <Lock size={16} className={`absolute z-10 pointer-events-none ${isAr ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2 text-gray-400`} />
                   <input
                     type={showPassword ? "text" : "password"}
                     required
                     value={passwordInput}
                     onChange={(e) => setPasswordInput(e.target.value)}
                     placeholder="••••••••"
-                    className={`w-full h-12 ${isAr ? "pr-10 pl-10" : "pl-10 pr-10"} text-xs bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none font-semibold`}
+                    className={`w-full h-12 rounded-2xl ${isAr ? "pr-10 pl-10" : "pl-10 pr-10"} text-xs bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none font-semibold`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className={`absolute ${isAr ? "left-3" : "right-3"} top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition p-1 cursor-pointer`}
+                    className={`absolute z-10 ${isAr ? "left-3" : "right-3"} top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition p-1 cursor-pointer`}
                   >
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
@@ -639,15 +639,15 @@ export default function StandaloneEvaluationPage() {
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-600 dark:text-gray-400 mb-1.5">
                     {isAr ? "تأكيد كلمة المرور" : "Confirm Password"}
                   </label>
-                  <div className="relative rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/60 transition-all focus-within:bg-white dark:focus-within:bg-gray-800 focus-within:border-[#10664F] focus-within:ring-4 focus-within:ring-[#10664F]/10 shadow-2xs">
-                    <KeyRound size={16} className={`absolute ${isAr ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2 text-gray-400`} />
+                  <div className="relative overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700/80 bg-gray-50/70 dark:bg-gray-800/60 transition-all focus-within:bg-white dark:focus-within:bg-gray-800 focus-within:border-[#10664F] focus-within:ring-4 focus-within:ring-[#10664F]/10 shadow-2xs">
+                    <KeyRound size={16} className={`absolute z-10 pointer-events-none ${isAr ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2 text-gray-400`} />
                     <input
                       type={showPassword ? "text" : "password"}
                       required
                       value={confirmPasswordInput}
                       onChange={(e) => setConfirmPasswordInput(e.target.value)}
                       placeholder="••••••••"
-                      className={`w-full h-12 ${isAr ? "pr-10 pl-3.5" : "pl-10 pr-3.5"} text-xs bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none font-semibold`}
+                      className={`w-full h-12 rounded-2xl ${isAr ? "pr-10 pl-3.5" : "pl-10 pr-3.5"} text-xs bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none font-semibold`}
                     />
                   </div>
                 </div>
